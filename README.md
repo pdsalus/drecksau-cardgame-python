@@ -15,7 +15,7 @@ Eine Textversion des Kartenspiels "Drecksau".
 **Product-Owner:** <br>
 
  ## Abgabe-Deadline: 
-Sonntag, 20.11.2022
+Sonntag, 11.12.2022 23:59 Uhr
 <br>
 
 ## Anforderungen: 
@@ -29,9 +29,39 @@ Sonntag, 20.11.2022
 - Jeder Spieler kann Karten aufnehmen und ablegen.
 
 <br>
+
 ## Zusätzliche Anforderungen
+
 <br>
-- Nur Module / Konstrukte nutzen die in Prog1 und Prog2 durchgenommen wurden. 
+- Nur Module / Konstrukte nutzen die in Prog1 und Prog2 durchgenommen wurden.
+<br>
+
+- **Clean Code Anforderungen:** Funktionen/ Methoden sollen: <br>
+  - kurz sein
+  - nur eine Aufgabe erledigen
+  - nur Code auf der gleichen Abstraktionsebene enthalten
+  - keinen doppelten Code enthalten
+  - beschreibende Namen verwenden
+  - nur gewollte, auf das Minimum reduzierte, Seiteneffekte enthalten
+  - maximal 4 Argumente enthalten
+
+## Spielregeln
+Jeder Spieler erhält Schweinekarten. <br>
+- Bei 2 Spielern: jeder 5 Karten. Bei 3 Spielern: jeder 4 Karten. Bei 4 Spielern: jeder 3 Karten.
+Jeder Spieler erhält 3 Spielkarten. <br>
+Der Rest der Spielkarten bildet den Nachziehstapel.
+<br>
+
+## Spielkarten
+<br>
+- 12 doppelseitige Schweinekarten (Sauberschwein/Drecksau)
+- 21 Matschkarten
+- 4 Regenkarten
+- 9 Stallkarten
+- 4 Blitzkarten
+- 4 Blitzableiterkarten
+- 8 Bauer-schrubbt-die-Sau-Karten
+- 4 Bauer-ärger-dich- Karten
 
 <br> 
 
