@@ -5,6 +5,7 @@
 Eine Textversion des Kartenspiels "Drecksau".
 
 
+
 ## Rollen:
 **Product-Owner:**   <br>
 **Projekt/Dokumentationsleitung:** <br>
