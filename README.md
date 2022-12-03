@@ -99,6 +99,59 @@ Wir haben die **Aufgaben** wie folgt verteilt: <br>
 <br> 
 <br> 
 
+
+## Aufbau
+
+```
+Game:
+  players: [Player]
+  new_cards: Stack
+  played_cards: Stack
+  running: bool
+
+  # Setup
+  setup() -> void
+  addPlayer() -> void
+  setStartingPlayer() -> void
+
+  # Play
+  play() -> void
+  printBoard() -> void
+
+```
+
+```
+Player:
+  id: int
+  hand: Stack
+  pigs: Stack
+
+  makeTurn() -> void
+
+```
+
+```
+Card:
+  type: string
+  parent: Stack
+  children: Stack
+  action: function(Card)
+  condition: function(Card)
+
+```
+
+```
+Stack:
+  cards: [Card]
+  ?visibility: [Player.id]
+
+  shuffle() -> void
+  draw(player) -> void
+  view(player) -> void
+```
+
+
+
 ## Vorgehen: 
 
 - ✔ Rollen festlegen
