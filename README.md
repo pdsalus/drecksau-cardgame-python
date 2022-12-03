@@ -172,6 +172,12 @@ Stack:
 
 ## Zusätzliche Überlegungen, Absprachen und Problematiken: 
 <br>
+
+
+- !! "In  einem  zweiten  Schritt,  überlegen  und implementieren Sie eine Erweiterung der Spiellogik (eine weitere Aktionskarte)".
+
+
+
 - In der Anleitung ist " Blitzdrecksau " beschrieben, in der Variante wird mit 4 Spielkarten auf der Hand gespielt. <br>
 Wollen wir dies ebenfalls implementieren? Also eine variable Spielkartenanzahl?
 - Es wird im Uhrzeigersinn gespielt, die kleinste Drecksau beginnt. Wer an der Reihe ist, spielt eine seiner Handkarten aus. <br>
