@@ -105,49 +105,59 @@ Wir haben die **Aufgaben** wie folgt verteilt: <br>
 ```
 Game:
   players: [Player]
+  currentPlayer: int
   new_cards: Stack
   played_cards: Stack
+  deck: dict
   running: bool
 
   # Setup
-  setup() -> void
-  addPlayer() -> void
+  reset() -> void
+  addPlayer() -> bool
   setStartingPlayer() -> void
 
   # Play
   play() -> void
+  hasWinner() -> bool
   printBoard() -> void
+  printRuleset() -> void
+
+  # Getter/Setter
+  isRunning() -> bool
 
 ```
 
 ```
 Player:
-  id: int
+  name: String
   hand: Stack
   pigs: Stack
 
   makeTurn() -> void
+  canMakeTurn() -> void
 
 ```
 
 ```
 Card:
   type: string
-  parent: Stack
+  game: Game
   children: Stack
-  action: function(Card)
-  condition: function(Card)
+
+  execute() -> bool
+  action(Card) -> None
+  condition(Card) -> String
+  determineTarget() -> Card
 
 ```
 
 ```
 Stack:
   cards: [Card]
-  ?visibility: [Player.id]
 
   shuffle() -> void
-  draw(player) -> void
-  view(player) -> void
+  draw(amount) -> void
+  view() -> void
 ```
 
 
