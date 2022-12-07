@@ -193,7 +193,7 @@ Wollen wir dies ebenfalls implementieren? Also eine variable Spielkartenanzahl?
 - Es wird im Uhrzeigersinn gespielt, die kleinste Drecksau beginnt. Wer an der Reihe ist, spielt eine seiner Handkarten aus. <br>
 Wollen wir eine Alterabfrage einbauen? 😅
 - Matschkarte: "Der Spieler ruft laut „Drecksau!“". Machen wir da auch einen "Ausruf" draus?
-
+- Game als Singleton umsetzen oder als Argument weitergeben?
 
 <br>
 
