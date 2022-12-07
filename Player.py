@@ -21,8 +21,23 @@ class Player:
   def printPigs(self) -> None:
     self.pigs.view()
 
+  def addToHand(self, cards):
+    if type(cards) is not list:
+      cards = [cards]
+
+    for card in cards:
+      self.hand.add(card)
+
+
   def getName(self) -> str:
     return self.name
 
   def getPigs(self) -> list:
     return self.pigs
+  
+  def setPigs(self, pigs) -> None:
+    self.pigs = pigs
+
+  def resetPigs(self, amount):
+    self.pigs.clear()
+    self.pigs.addNewCard("PigCard", amount)

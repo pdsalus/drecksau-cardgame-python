@@ -7,6 +7,7 @@ class Game:
 
   def __init__(self) -> None:
     self.running = False
+    self.handCardAmount = 3
     self.deck = {
       "MudCard": 21,
       "RainCard": 4,
@@ -45,6 +46,11 @@ class Game:
     for card_name, amount in self.deck.items():
       self.new_cards.addNewCard(card_name, amount)
 
+    self.new_cards.shuffle()
+
+    for i in range(len(self.players)*self.handCardAmount):
+      self.players[i%len(self.players)].addToHand(self.new_cards.draw())
+
     
     self.new_cards.view()
     #self.running = True
@@ -75,7 +81,9 @@ class Game:
       print(str(i)+": ", player.getName())
     self.currentPlayer = int(input("Select the starting player by entering ther number:"))
 
-
+  def distributePigs(self) -> None:
+    for player in self.players:
+      player.resetPigs(7-len(self.players))
   
 
   

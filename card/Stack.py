@@ -1,6 +1,6 @@
 
 from card.MudCard import MudCard
-
+from card.PigCard import PigCard
 
 class Stack:
   
@@ -26,6 +26,8 @@ class Stack:
     else:
       self.cards.append(card)
 
+  def clear(self) -> None:
+    self.cards.clear()
 
   def addNewCard(self, type, amount=1) -> None:
     if type in globals():
