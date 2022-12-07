@@ -1,4 +1,4 @@
-import Card
+
 
 
 class Stack:
@@ -14,4 +14,12 @@ class Stack:
     pass
 
   def view(self) -> None:
-    pass
+    for card in self.cards:
+      card.printName()
+
+
+  def add(self, card, position="end") -> None:
+    if position == "start":
+      self.cards.insert(0, card)
+    else:
+      self.cards.append(card)

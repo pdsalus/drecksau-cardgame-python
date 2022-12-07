@@ -6,7 +6,7 @@ from card.Stack import Stack
 class Player:
   
   def __init__(self, username) -> None:
-    self.name = username
+    self.name = str(username)
     self.hand = Stack()
     self.pigs = Stack()
 
@@ -16,3 +16,12 @@ class Player:
 
   def canMakeTurn(self) -> bool:
     pass
+
+  def printPigs(self) -> None:
+    self.pigs.view()
+
+  def getName(self) -> str:
+    return self.name
+
+  def getPigs(self) -> list:
+    return self.pigs
