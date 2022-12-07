@@ -1,40 +1,19 @@
 
 from __future__ import annotations
-from card.Stack import Stack 
+import card.Stack as stack_module 
 import re
-from abc import ABC, abstractmethod
 
 
-class Card(ABC):
+class Card:
   def __init__(self, game) -> None:
     self.type = None
     self.game = game
-    self.children = Stack()
+    self.children = stack_module.Stack(self.game)
   
-  def execute(self) -> bool:
-
-    target = self.determineTarget()
-    condition_check = self.condition(target)
-    if(len(condition_check) == 0):
-      self.action(target)
-      return True
-    else:
-      print(condition_check)
-      return False
-    
-
-  @abstractmethod
-  def action(self, target) -> None:
-    pass
-  
-  
-  @abstractmethod
-  def condition(self, target) -> str:
-    pass
+ 
 
   def printName(self) -> None:
-    print(self.type)
-    print(" ".join(re.split("[A-Z]", self.type)))
+    print(" ".join(re.split("(?=[A-Z])", self.type)).strip())
     #if(self.children)
 
   def determineTarget(self) -> Card:    

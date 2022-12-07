@@ -1,6 +1,6 @@
-from card.Card import Card
+from card.ActionCard import ActionCard
 
-class MudCard(Card):
+class MudCard(ActionCard):
 
   def __init__(self, game) -> None:
     super().__init__(game)

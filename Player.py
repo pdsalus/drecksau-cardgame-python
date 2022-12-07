@@ -5,10 +5,11 @@ from card.Stack import Stack
 
 class Player:
   
-  def __init__(self, username) -> None:
+  def __init__(self, game, username) -> None:
+    self.game = game
     self.name = str(username)
-    self.hand = Stack()
-    self.pigs = Stack()
+    self.hand = Stack(self.game)
+    self.pigs = Stack(self.game)
 
 
   def makeTurn(self, game) -> None:
