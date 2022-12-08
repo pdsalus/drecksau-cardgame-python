@@ -23,23 +23,13 @@ class Game:
   # Setup
 
   def reset(self) -> None:
-    # Setup players
-    self.players = []
-    players_ready = False
-    while(not players_ready): 
-      players_ready = not self.addPlayer()
-      clear_console()
-      if players_ready and len(self.players)<2:
-        printWarning("There need to be at least 2 players to play")
-        players_ready = False
-      elif len(self.players)==4:
-        print("maximum player count reached. Lets begin")
-        players_ready = True
+    self.setupPlayers()
+    self.setupBoardCards()
 
-    self.setStartingPlayer()
-    self.distributePigs()
-    
-    # Setup cards
+    #self.running = True
+    self.new_cards.view()
+
+  def setupBoardCards(self) -> None
     self.new_cards = Stack(self)
     self.played_cards = Stack(self)
 
@@ -51,10 +41,22 @@ class Game:
     for i in range(len(self.players)*self.handCardAmount):
       self.players[i%len(self.players)].addToHand(self.new_cards.draw())
 
+  def setupPlayers(self) -> None:
+    # Player registration
+    self.players = []
+    players_ready = False
+    while(not players_ready): 
+      players_ready = not self.addPlayer()
+      clear_console()
+      if players_ready and len(self.players)<2:
+        printWarning("There need to be at least 2 players to play")
+        players_ready = False
+      elif len(self.players)==4:
+        print("maximum player count reached. Lets begin")
+        players_ready = True
     
-    self.new_cards.view()
-    #self.running = True
-    
+    self.setStartingPlayer()
+    self.distributePigs()
 
   def addPlayer(self) -> bool:
     # Print player summary
@@ -73,7 +75,6 @@ class Game:
     else:
       return False
       
-
   def setStartingPlayer(self) -> None:
     #TODO Need hardening 
     clear_console()
@@ -86,6 +87,7 @@ class Game:
       player.resetPigs(7-len(self.players))
   
 
+
   
 
   # Play
@@ -94,7 +96,7 @@ class Game:
     pass
 
   def hasWinner(self) -> bool:
-    pass
+    return True
 
   def printBoard(self) -> None:
     pass
