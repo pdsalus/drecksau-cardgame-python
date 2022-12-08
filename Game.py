@@ -55,6 +55,7 @@ class Game:
     self.new_cards.view()
     #self.running = True
     
+    self.printBoard()
 
   def addPlayer(self) -> bool:
     # Print player summary
@@ -97,7 +98,11 @@ class Game:
     pass
 
   def printBoard(self) -> None:
-    pass
+    for i, player in enumerate(self.players):
+      print(i, player.getName())
+      player.printPigs()
+
+      
 
   def printRuleset(self) -> None:
     pass

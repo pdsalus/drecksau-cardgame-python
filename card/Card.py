@@ -17,7 +17,7 @@ class Card:
    
   def print(self) -> None:
     self.printName()
-    for child in self.children:
+    for child in self.children.getCards():
       child.printName(" ")
 
   
