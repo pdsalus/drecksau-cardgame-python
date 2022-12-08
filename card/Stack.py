@@ -17,7 +17,7 @@ class Stack:
 
   def view(self) -> None:
     for card in self.cards:
-      card.printName()
+      card.print()
 
 
   def add(self, card, position="end") -> None:
@@ -37,4 +37,10 @@ class Stack:
     
     else:
       print("Could not add card of type [", type, "] to new cards. Card type seems to be missing")
+    
+    
+  # Getter/Setter
+    
+  def getCards(self) -> list:
+    return self.cards
     

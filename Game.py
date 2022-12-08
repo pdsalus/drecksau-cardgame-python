@@ -28,6 +28,7 @@ class Game:
 
     #self.running = True
     self.new_cards.view()
+    self.printBoard()
 
   def setupBoardCards(self) -> None
     self.new_cards = Stack(self)
@@ -99,7 +100,11 @@ class Game:
     return True
 
   def printBoard(self) -> None:
-    pass
+    for i, player in enumerate(self.players):
+      print(i, player.getName())
+      player.printPigs()
+
+      
 
   def printRuleset(self) -> None:
     pass
