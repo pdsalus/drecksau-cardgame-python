@@ -183,7 +183,8 @@ Stack:
 ## Zusätzliche Überlegungen, Absprachen und Problematiken: 
 <br>
 
-
+- Edge Case zwei Karten auf Aufnahmestapel -> Spieler kann keine seiner Karten spielen und muss somit drei aufnehmen...
+- Einheitlicher Weg um verschachtelten output zu printen [printNestedMsg(msg)] 
 - !! "In  einem  zweiten  Schritt,  überlegen  und implementieren Sie eine Erweiterung der Spiellogik (eine weitere Aktionskarte)".
 
 

@@ -1,28 +1,44 @@
 import os
 
 
-def select(desc, options) -> int:
-  selection = 0
-  confirmed = False
+def select(range) -> int:
+  minimum = 0 if type(range)==int or (type(range)==list and len(range)==1) else range[0]
+  if(type(range)==int):
+    maximum = range
+  elif(type(range)==list and len(range)==1):
+    maximum = range[0]
+  else:
+    maximum = range[1]
 
-  while(selection == None or not confirmed):
-    clear_console()
-    print(desc)
-    for i, option in enumerate(options):
-      print("->" if i==selection else "", i, ": ", option)
+  selection = None
+  while(selection == None):
+    raw_input = str(input("Select a number between "+str(minimum)+" and "+str(maximum)+"\n:"))
 
-    while True:
-      key = getch()
-      print("key", key)
-      if key == "A":
-        selection = selection-1 if selection-1>=0 else len(options)-1
-        break
-      elif key == "B":
-        selection = selection+1 if selection+1<len(options) else 0
-        break
-      elif key == "+" or key == "q":
-        break
-      
+    if(raw_input.isnumeric() and int(raw_input)>=minimum and int(raw_input)<=maximum):
+      selection = int(raw_input)
+    else:
+      printWarning("Selection is invalid. Please select a valid input")
+
+  return selection
+
+  
+def printNestedMsg(msg, is_select=False, level=0) -> int:
+  if(type(msg) == list):
+    #if level==0:
+      #clear_console()
+    for i, item in enumerate(msg):
+      if(type(item) == list):
+        printNestedMsg(item, True if is_select and level==0 else False, level+1)
+      else:
+        print(("  "*level) + (str(i)+": " if is_select and level==1 else "") + str(item)) 
+    if(is_select and level==0):
+      return select(len(msg[1])-1)
+  else:
+    printError("Expected a List of messages to print")
+
+  return None
+
+  
 
 
 def clear_console() -> None:

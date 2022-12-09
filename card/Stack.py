@@ -13,7 +13,14 @@ class Stack:
     pass
 
   def draw(self, amount=1) -> list:
-    pass
+    drawn = self.cards[0:amount]
+    self.cards = self.cards[amount:]
+    return drawn
+
+  def drawOne(self, pos):
+    drawn = self.cards[pos]
+    self.cards = self.cards[:pos] + self.cards[min(len(self.cards), pos+1):] 
+    return drawn
 
   def view(self) -> None:
     for card in self.cards:
@@ -21,10 +28,13 @@ class Stack:
 
 
   def add(self, card, position="end") -> None:
-    if position == "start":
-      self.cards.insert(0, card)
-    else:
-      self.cards.append(card)
+    if(type(card) != list):
+      card = [card]
+    for card_item in card:
+      if position == "start":
+        self.cards.insert(0, card_item)
+      else:
+        self.cards.append(card_item)
 
   def clear(self) -> None:
     self.cards.clear()
@@ -39,8 +49,14 @@ class Stack:
       print("Could not add card of type [", type, "] to new cards. Card type seems to be missing")
     
     
+  def length(self) -> int:
+    return len(self.cards)
+
   # Getter/Setter
     
   def getCards(self) -> list:
     return self.cards
+  
+  def setCards(self, cards) -> None:
+    self.cards = cards
     

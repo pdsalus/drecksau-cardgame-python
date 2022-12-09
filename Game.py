@@ -26,11 +26,9 @@ class Game:
     self.setupPlayers()
     self.setupBoardCards()
 
-    #self.running = True
-    self.new_cards.view()
-    self.printBoard()
+    self.running = True
 
-  def setupBoardCards(self) -> None
+  def setupBoardCards(self) -> None:
     self.new_cards = Stack(self)
     self.played_cards = Stack(self)
 
@@ -94,21 +92,63 @@ class Game:
   # Play
 
   def play(self) -> None:
-    pass
+    currPlayer = self.players[self.currentPlayer]
+    input("Make sure the current Player ["+currPlayer.getName()+"] has the device in front of them, then press ender to continue")
+    
+    self.printBoard()
 
-  def hasWinner(self) -> bool:
-    return True
+    self.players[self.currentPlayer].makeTurn()
+
+    if self.hasWinner():
+      #TODO Replay functionality
+      self.running = False
+    
+    else:
+      self.currentPlayer = self.currentPlayer+1 if self.currentPlayer+1<len(self.players) else 0
+
+
+  def hasWinner(self, player=None) -> bool:
+    player = player if player != None else self.players[self.currentPlayer]
+
+    all_dirty = True
+    for pig in player.getPigs().getCards():
+      if not pig.isDirty():
+        all_dirty = False
+        break
+
+    return all_dirty
 
   def printBoard(self) -> None:
+    clear_console()
+    print("Board cards", "\n---")
     for i, player in enumerate(self.players):
+      print()
       print(i, player.getName())
-      player.printPigs()
-
-      
+      player.printPigs()    
 
   def printRuleset(self) -> None:
     pass
   
+  def addPlayedCards(self, cards) -> None:
+    self.played_cards.add(cards)
+  
+  def drawNewCards(self, amount) -> list:
+    # If there are enough cards in the stack, just return the desired amount of cards
+    if self.new_cards.length() > amount:
+      return self.new_cards.draw(amount)
+    
+    # Get all remaining cards
+    drawn = self.new_cards.draw(self.new_cards.length())
+
+    # Make played cards to new cards
+    self.played_cards.shuffle()
+    self.new_cards.setCards(self.played_cards.getCards())
+    self.played_cards.setCards([])
+
+    if len(drawn) < amount:
+      drawn + self.new_cards.draw(amount-len(drawn))
+    
+    return drawn
 
 
   # Getter/Setter
@@ -117,3 +157,9 @@ class Game:
     
   def getPlayers(self) -> list:
     return self.players
+
+  def getNewCards(self) -> Stack:
+    return self.new_cards
+
+  def getPlayedCards(self) -> Stack:
+    return self.played_cards
