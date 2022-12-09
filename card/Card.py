@@ -13,14 +13,15 @@ class Card:
  
 
   def printName(self, prefix="") -> None:
-    print(prefix + " ".join(re.split("(?=[A-Z])", self.type)).strip())
+    print(prefix + self.getName())
    
-  def print(self) -> None:
-    self.printName()
+  def print(self, prefix="") -> None:
+    self.printName(prefix)
     for child in self.children.getCards():
       child.printName(" ")
 
-  
+  def getName(self) -> str:
+    return " ".join(re.split("(?=[A-Z])", self.type)).strip()
   
 
 

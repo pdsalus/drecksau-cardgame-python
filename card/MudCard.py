@@ -1,4 +1,5 @@
 from card.ActionCard import ActionCard
+from Menu import printWarning
 
 class MudCard(ActionCard):
 
@@ -7,8 +8,17 @@ class MudCard(ActionCard):
     self.type = "MudCard"
 
   def action(self, target) -> None:
-    pass
+    target.setDirty(True)
+    return self.game.getPlayedCards()
 
-  def condition(self, target) -> str:
-    return ""
+  def condition(self, target) -> bool:
+    if(target != None):
+      if(target.type == "PigCard" and not target.isDirty()):
+        return True
+      else:
+        printWarning("Mud Card can only be applied to clean pigs")
+    return False
+    
+  #def determineTarget(self):
+
 

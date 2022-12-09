@@ -11,11 +11,10 @@ class PigCard(Card):
 
 
   def isDirty(self) -> bool:
-    self.dirty
+    return self.dirty
 
   def setDirty(self, dirty) -> None:
     self.dirty = dirty
 
   def print(self) -> None:
-    print("dirty" if self.dirty else "clean")
-    super().print()
+    super().print("dirty " if self.dirty else "clean ")
