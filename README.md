@@ -24,7 +24,56 @@ Eine Textversion des Kartenspiels "Drecksau".
 </br>
 
 
-# Anforderungen: 
+
+# Spielablauf  & Spielbeschrieb
+</br>
+
+### **Spielregeln**
+- Jeder Spieler erhält Schweinekarten. <br>
+  - Bei 2 Spielern: jeder 5 Karten. Bei 3 Spielern: jeder 4 Karten. Bei 4 Spielern: jeder 3 Karten.
+
+- Jeder Spieler erhält 3 Spielkarten. <br>
+  - Der Rest der Spielkarten bildet den Nachziehstapel.
+
+- Jeder Spieler hat 2 Möglichkeiten: <br>
+  - Entweder er legt eine seiner Spielkarten an eine seiner Schweinekarten an. Dies geht bei den Karten: Stall, Blitzableiter, Bauer-ärger-dich 
+  - Oder er legt die Karte offen neben den Nachziehstapel. Dies geht bei den Karten: Matsch, Regen, Blitz, Bauer-schrubbt-die Sau <br> <br>
+
+- Der Spieler **darf** die Aktion der Karte ausführen, oder aber die Karte ungenutzt auf den Ablagestapel legen. <br>
+- Anschliessend zieht der Spieler eine Karte vom Nachziehstapel. 
+- Wenn der Spieler keine Karte ausspielen kann (zB 3 Blitzableiterkarten auf der Hand aber kein eigener Stall) darf er die Karten zeigen und alle auf den Ablagestapel legen und 3 neue Karten nachziehen. <br>
+Dies gilt als Zug - d.h. Dann ist der nächste Spieler dran. 
+- Gewinner ist: wer zuerst alle Sauberschweine zu Dreckssäuen gemacht hat. 
+
+<br>
+
+### **Spielkarten**
+<br>
+
+-  **12 doppelseitige Schweinekarten** <br>
+Sauberschwein/Drecksau<br>
+- **21 Matschkarten** <br> 
+damit wird ein eigenes Schwein zur Dreckssau (eine Schweinekarte gedreht) <br>
+- **4 Regenkarten** <br> 
+es werden alle ausliegenden Drecksäue (ohne Stall) wieder sauber – auch die eigenen! <br>
+- **9 Stallkarten** <br> 
+Kann an ein beliebiges eigenes Schwein angelegt werden um dieses vor der Regenkarte zu schützen. Schützt aber nicht vor der Bauer-schrubbt-die-Sau-Karte <br>
+- **4 Blitzkarten** <br>
+verbrennt einen Stall eines Mitspielers. Der ausgewählte Stall kommt zusammen mit der Blitzkarte auf den Ablagestapel (entfernt auch die Bauer ärger dich Karte eines Stalles) <br>
+- **4 Blitzableiterkarten** <br>
+kann an einen Stall angelegt werden und schützt diesen vor der Blitzkarte <br>
+- **8 Bauer-schrubbt-die-Sau-Karten** <br>
+hiermit kann man eine beliebige Drecksau eines Mitspielers wieder sauber schrubben <br>
+- **4 Bauer-ärger-dich-Karten** <br>
+kann an Stall in dem eine Drecksau ist, angelegt werden und blockt die Bauer-schrubbt-die-Sau-Karte ab <br>
+
+<br> 
+
+
+# Anforderungen, Planung und Umsetzung
+<br> 
+
+## Anforderungen: 
 Eine Textversion des Kartenspiels "Drecksau" mit Python. <br>
 **mit folgenden Spielregeln:**
 </br>
@@ -51,49 +100,8 @@ Eine Textversion des Kartenspiels "Drecksau" mit Python. <br>
   - maximal 4 Argumente enthalten
 </br>
 
-# Spielablauf
-</br>
-- Jeder Spieler erhält Schweinekarten. <br>
-  - Bei 2 Spielern: jeder 5 Karten. Bei 3 Spielern: jeder 4 Karten. Bei 4 Spielern: jeder 3 Karten.
 
-- Jeder Spieler erhält 3 Spielkarten. <br>
-  - Der Rest der Spielkarten bildet den Nachziehstapel.
-
-- Jeder Spieler hat 2 Möglichkeiten: <br>
-  - Entweder er legt eine seiner Spielkarten an eine seiner Schweinekarten an. Dies geht bei den Karten: Stall, Blitzableiter, Bauer-ärger-dich 
-  - Oder er legt die Karte offen neben den Nachziehstapel. Dies geht bei den Karten: Matsch, Regen, Blitz, Bauer-schrubbt-die Sau <br> <br>
-
-- Der Spieler **darf** die Aktion der Karte ausführen, oder aber die Karte ungenutzt auf den Ablagestapel legen. <br>
-- Anschliessend zieht der Spieler eine Karte vom Nachziehstapel. 
-- Wenn der Spieler keine Karte ausspielen kann (zB 3 Blitzableiterkarten auf der Hand aber kein eigener Stall) darf er die Karten zeigen und alle auf den Ablagestapel legen und 3 neue Karten nachziehen. <br>
-Dies gilt als Zug - d.h. Dann ist der nächste Spieler dran. 
-- Gewinner ist: wer zuerst alle Sauberschweine zu Dreckssäuen gemacht hat. 
-
-<br>
-
-### Spielkarten
-<br>
-
--  **12 doppelseitige Schweinekarten** <br>
-Sauberschwein/Drecksau<br>
-- **21 Matschkarten** <br> 
-damit wird ein eigenes Schwein zur Dreckssau (eine Schweinekarte gedreht) <br>
-- **4 Regenkarten** <br> 
-es werden alle ausliegenden Drecksäue (ohne Stall) wieder sauber – auch die eigenen! <br>
-- **9 Stallkarten** <br> 
-Kann an ein beliebiges eigenes Schwein angelegt werden um dieses vor der Regenkarte zu schützen. Schützt aber nicht vor der Bauer-schrubbt-die-Sau-Karte <br>
-- **4 Blitzkarten** <br>
-verbrennt einen Stall eines Mitspielers. Der ausgewählte Stall kommt zusammen mit der Blitzkarte auf den Ablagestapel (entfernt auch die Bauer ärger dich Karte eines Stalles) <br>
-- **4 Blitzableiterkarten** <br>
-kann an einen Stall angelegt werden und schützt diesen vor der Blitzkarte <br>
-- **8 Bauer-schrubbt-die-Sau-Karten** <br>
-hiermit kann man eine beliebige Drecksau eines Mitspielers wieder sauber schrubben <br>
-- **4 Bauer-ärger-dich-Karten** <br>
-kann an Stall in dem eine Drecksau ist, angelegt werden und blockt die Bauer-schrubbt-die-Sau-Karte ab <br>
-
-<br> 
-
-## Verantwortlichkeiten, Kommunikationsmedium und Terminabsprachen:
+## **Verantwortlichkeiten, Kommunikationsmedium & Termine**:
 Wir haben die **Aufgaben** wie folgt verteilt: <br>
 - Loris & Lisa stellen die Grundstruktur des Spiels bereit. 
 - 
@@ -106,7 +114,7 @@ Wir haben die **Aufgaben** wie folgt verteilt: <br>
 **Schlussbesprechung:** 11.12.2022
 <br> 
 
-## Grundaufbau
+## **Grundaufbau**
 </br>
 
 ```
@@ -168,7 +176,7 @@ Stack:
 ```
 </br>
 
-## Vorgehen: 
+## **Vorgehen:** 
 </br>
 
 - ✔ Rollen festlegen
