@@ -1,0 +1,43 @@
+__author__     = "Schliewe Lisa-Marie, Sigrist Loris, Salustowicz Piotr"
+__copyright__  = "Copyright 2022, Rainbow"
+__credits__    = {"Schliewe Lisa-Marie": ["Implementation"], "Sigrist Loris": ["Implementation"], "Piotr Salustowicz": ["Implementation"],}
+__license__    = "NO"
+__version__    = "1.2"
+__maintainer__ = "Schliewe Lisa-Marie"
+__email__      = "schlilis@students.zhaw.ch"
+__status__     = "Waiting for review"
+
+from card.ActionCard import ActionCard
+from Menu import printWarning
+
+class LightningCard(ActionCard):
+
+  def __init__(self, game) -> None:
+    """
+    ???
+    """
+    super().__init__(game)
+    self.type = "LightningCard"
+
+  def action(self, target) -> None:
+    """
+    ???
+    """
+    target.remove(True)  #muss noach implementiert werden im BarnCard
+    return self.game.getPlayedCards()
+
+  def condition(self, target) -> bool:
+    """
+    ???
+    """
+    #blitzkarte kann auf stall mit blitzableiter angewendet werden
+    if(target != None):
+      if(target.type == "BarnCard" and not target.LightningRod()):
+        return True
+      else:
+        printWarning("Lightning Card can only be applied to an existing Barn")
+    return False
+    
+  #def determineTarget(self):
+
+
