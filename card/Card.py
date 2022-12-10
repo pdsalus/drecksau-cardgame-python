@@ -7,7 +7,7 @@ __maintainer__ = "Schliewe Lisa-Marie"
 __email__      = "schlilis@students.zhaw.ch"
 __status__     = "Waiting for review"
 
-from __future__ import annotations #Prof sagt, dass wir unser program ohne dieses Modul machen müssen.
+#from __future__ import annotations #Prof sagt, dass wir unser program ohne dieses Modul machen müssen.
 import card.Stack as stack_module 
 import re
 
