@@ -11,6 +11,9 @@ import os
 
 
 def select(range) -> int:
+  """
+  ???
+  """
   minimum = 0 if type(range)==int or (type(range)==list and len(range)==1) else range[0]
   if(type(range)==int):
     maximum = range
@@ -32,6 +35,9 @@ def select(range) -> int:
 
   
 def printNestedMsg(msg, is_select=False, level=0) -> int:
+  """
+  ???
+  """
   if(type(msg) == list):
     #if level==0:
       #clear_console()
@@ -51,6 +57,9 @@ def printNestedMsg(msg, is_select=False, level=0) -> int:
 
 
 def clear_console() -> None:
+  """
+  ???
+  """
   os.system('cls') if os.name in ('nt', 'dos') else os.system('clear')
 
 
@@ -73,6 +82,9 @@ def printError(msg:str) -> None:
 import termios
 import sys, tty
 def getch():
+    """
+    ???
+    """
     fd = sys.stdin.fileno()
     old_settings = termios.tcgetattr(fd)
     try:
