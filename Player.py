@@ -14,6 +14,9 @@ from Menu import printNestedMsg
 class Player:
   
   def __init__(self, game, username) -> None:
+    """
+    ???
+    """
     self.game = game
     self.name = str(username)
     self.hand = Stack(self.game)
@@ -21,6 +24,9 @@ class Player:
 
 
   def makeTurn(self) -> None:
+    """
+    ???
+    """
     if(self.canMakeTurn):
       selected_card_index = None
       selected_card = None
@@ -55,12 +61,21 @@ class Player:
 
 
   def canMakeTurn(self) -> bool:
+    """
+    ???
+    """
     return True
 
   def printPigs(self) -> None:
+    """
+    ???
+    """
     self.pigs.view()
 
   def addToHand(self, cards):
+    """
+    ???
+    """
     if type(cards) is not list:
       cards = [cards]
 
@@ -69,14 +84,26 @@ class Player:
 
 
   def getName(self) -> str:
+    """
+    ???
+    """
     return self.name
 
   def getPigs(self) -> list:
+    """
+    ???
+    """
     return self.pigs
   
   def setPigs(self, pigs) -> None:
+    """
+    ???
+    """
     self.pigs = pigs
 
   def resetPigs(self, amount):
+    """
+    ???
+    """
     self.pigs.clear()
     self.pigs.addNewCard("PigCard", amount)
