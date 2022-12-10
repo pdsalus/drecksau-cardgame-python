@@ -79,7 +79,7 @@ class Game:
     clear_console()
     for i, player in enumerate(self.players):
       print(str(i)+": ", player.getName())
-    self.currentPlayer = int(input("Select the starting player by entering ther number:"))
+    self.current_player = int(input("Select the starting player by entering ther number:"))
 
   def distributePigs(self) -> None:
     for player in self.players:
@@ -92,23 +92,23 @@ class Game:
   # Play
 
   def play(self) -> None:
-    currPlayer = self.players[self.currentPlayer]
+    currPlayer = self.players[self.current_player]
     input("Make sure the current Player ["+currPlayer.getName()+"] has the device in front of them, then press ender to continue")
     
     self.printBoard()
 
-    self.players[self.currentPlayer].makeTurn()
+    self.players[self.current_player].makeTurn()
 
     if self.hasWinner():
       #TODO Replay functionality
       self.running = False
     
     else:
-      self.currentPlayer = self.currentPlayer+1 if self.currentPlayer+1<len(self.players) else 0
+      self.current_player = self.current_player+1 if self.current_player+1<len(self.players) else 0
 
 
   def hasWinner(self, player=None) -> bool:
-    player = player if player != None else self.players[self.currentPlayer]
+    player = player if player != None else self.players[self.current_player]
 
     all_dirty = True
     for pig in player.getPigs().getCards():
