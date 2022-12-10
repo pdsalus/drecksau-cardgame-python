@@ -1,7 +1,7 @@
 
 from card.Stack import Stack
 from Player import Player
-from Menu import printError, printWarning, clear_console
+from Menu import printError, printWarning, clear_console, printNestedMsg
 
 class Game:
 
@@ -28,6 +28,7 @@ class Game:
 
     self.running = True
 
+
   def setupBoardCards(self) -> None:
     self.new_cards = Stack(self)
     self.played_cards = Stack(self)
@@ -40,13 +41,13 @@ class Game:
     for i in range(len(self.players)*self.handCardAmount):
       self.players[i%len(self.players)].addToHand(self.new_cards.draw())
 
+
   def setupPlayers(self) -> None:
     # Player registration
     self.players = []
     players_ready = False
     while(not players_ready): 
       players_ready = not self.addPlayer()
-      clear_console()
       if players_ready and len(self.players)<2:
         printWarning("There need to be at least 2 players to play")
         players_ready = False
@@ -57,6 +58,7 @@ class Game:
     self.setStartingPlayer()
     self.distributePigs()
 
+
   def addPlayer(self) -> bool:
     # Print player summary
     print("\nCurrently the following players are registered:")
@@ -66,20 +68,23 @@ class Game:
     # Ask for additional player  
     print("\nTo add", "a" if len(self.players)==0 else "an other", "player just type their name and hit enter. \nIf everyone that likes to participate is registered just hit enter, without typing anything")
     player_name = str(input(":" )).strip()
-    
+    clear_console()
+
     # Act on user input
     if len(player_name)>0:
       self.players.append(Player(self, player_name))
       return True
     else:
       return False
-      
+
+     
   def setStartingPlayer(self) -> None:
-    #TODO Need hardening 
+    self.current_player = printNestedMsg([
+      "Select the starting player",
+      [player.getName() for player in self.players]
+    ], True)
     clear_console()
-    for i, player in enumerate(self.players):
-      print(str(i)+": ", player.getName())
-    self.current_player = int(input("Select the starting player by entering ther number:"))
+
 
   def distributePigs(self) -> None:
     for player in self.players:
@@ -118,6 +123,7 @@ class Game:
 
     return all_dirty
 
+
   def printBoard(self) -> None:
     clear_console()
     print("Board cards", "\n---")
@@ -126,11 +132,14 @@ class Game:
       print(i, player.getName())
       player.printPigs()    
 
+
   def printRuleset(self) -> None:
     pass
   
+
   def addPlayedCards(self, cards) -> None:
     self.played_cards.add(cards)
+  
   
   def drawNewCards(self, amount) -> list:
     # If there are enough cards in the stack, just return the desired amount of cards
