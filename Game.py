@@ -31,6 +31,9 @@ class Game:
   # Setup
 
   def reset(self) -> None:
+    """
+    ???
+    """    
     self.setupPlayers()
     self.setupBoardCards()
 
@@ -38,6 +41,9 @@ class Game:
 
 
   def setupBoardCards(self) -> None:
+    """
+    ???
+    """ 
     self.new_cards = Stack(self)
     self.played_cards = Stack(self)
 
@@ -51,6 +57,9 @@ class Game:
 
 
   def setupPlayers(self) -> None:
+    """
+    ???
+    """ 
     # Player registration
     self.players = []
     players_ready = False
@@ -68,6 +77,9 @@ class Game:
 
 
   def addPlayer(self) -> bool:
+    """
+    ???
+    """ 
     # Print player summary
     print("\nCurrently the following players are registered:")
     for player in self.players:
@@ -87,6 +99,9 @@ class Game:
 
      
   def setStartingPlayer(self) -> None:
+    """
+    ???
+    """
     self.current_player = printNestedMsg([
       "Select the starting player",
       [player.getName() for player in self.players]
@@ -95,6 +110,9 @@ class Game:
 
 
   def distributePigs(self) -> None:
+    """
+    ???
+    """
     for player in self.players:
       player.resetPigs(7-len(self.players))
   
@@ -105,6 +123,9 @@ class Game:
   # Play
 
   def play(self) -> None:
+    """
+    ???
+    """
     currPlayer = self.players[self.current_player]
     input("Make sure the current Player ["+currPlayer.getName()+"] has the device in front of them, then press ender to continue")
     
@@ -121,6 +142,9 @@ class Game:
 
 
   def hasWinner(self, player=None) -> bool:
+    """
+    ???
+    """
     player = player if player != None else self.players[self.current_player]
 
     all_dirty = True
@@ -133,6 +157,9 @@ class Game:
 
 
   def printBoard(self) -> None:
+    """
+    ???
+    """
     clear_console()
     print("Board cards", "\n---")
     for i, player in enumerate(self.players):
@@ -142,14 +169,23 @@ class Game:
 
 
   def printRuleset(self) -> None:
+    """
+    ???
+    """
     pass
   
 
   def addPlayedCards(self, cards) -> None:
+    """
+    ???
+    """
     self.played_cards.add(cards)
   
   
   def drawNewCards(self, amount) -> list:
+    """
+    ???
+    """
     # If there are enough cards in the stack, just return the desired amount of cards
     if self.new_cards.length() > amount:
       return self.new_cards.draw(amount)
@@ -170,13 +206,25 @@ class Game:
 
   # Getter/Setter
   def isRunning(self) -> bool:
+    """
+    ???
+    """
     return self.running
     
   def getPlayers(self) -> list:
+    """
+    ???
+    """
     return self.players
 
   def getNewCards(self) -> Stack:
+    """
+    ???
+    """
     return self.new_cards
 
   def getPlayedCards(self) -> Stack:
+    """
+    ???
+    """
     return self.played_cards
