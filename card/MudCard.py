@@ -9,6 +9,7 @@ __status__     = "Waiting for review"
 
 from card.ActionCard import ActionCard
 from Menu import printWarning
+from card.PigCard import PigCard
 
 class MudCard(ActionCard):
 
@@ -30,11 +31,10 @@ class MudCard(ActionCard):
     """
     ???
     """
-    if(target != None):
-      if(target.type == "PigCard" and not target.isDirty()):
-        return True
-      else:
-        printWarning("Mud Card can only be applied to clean pigs")
+    if(type(target) == PigCard and not target.isDirty()):
+      return True
+    else:
+      printWarning("Mud Card can only be applied to clean pigs")
     return False
     
   #def determineTarget(self):
