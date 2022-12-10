@@ -42,6 +42,19 @@ class Card:
     ???
     """
     return " ".join(re.split("(?=[A-Z])", self.type)).strip()
+
+  def getChildren(self):
+    return self.children
+
+  def hasChildOfType(self, type):
+    has_child = False
+
+    for child in self.children.getCards():
+      if(type(child) == type):
+        has_child = True
+        break
+    
+    return has_child
   
 
 
