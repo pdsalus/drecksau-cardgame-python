@@ -15,29 +15,47 @@ from card.PigCard import PigCard
 class Stack:
   
   def __init__(self, game) -> None:
+    """
+    ???
+    """
     self.cards = []
     self.game = game
 
   
   def shuffle(self) -> None:
+    """
+    ???
+    """
     pass
 
   def draw(self, amount=1) -> list:
+    """
+    ???
+    """
     drawn = self.cards[0:amount]
     self.cards = self.cards[amount:]
     return drawn
 
   def drawOne(self, pos):
+    """
+    ???
+    """
     drawn = self.cards[pos]
     self.cards = self.cards[:pos] + self.cards[min(len(self.cards), pos+1):] 
     return drawn
 
   def view(self) -> None:
+    """
+    ???
+    """
     for card in self.cards:
       card.print()
 
 
   def add(self, card, position="end") -> None:
+    """
+    ???
+    """
     if(type(card) != list):
       card = [card]
     for card_item in card:
@@ -47,9 +65,15 @@ class Stack:
         self.cards.append(card_item)
 
   def clear(self) -> None:
+    """
+    ???
+    """
     self.cards.clear()
 
   def addNewCard(self, type, amount=1) -> None:
+    """
+    ???
+    """
     if type in globals():
       card_constructor = globals()[type]
       for i in range(amount):
@@ -60,13 +84,22 @@ class Stack:
     
     
   def length(self) -> int:
+    """
+    ???
+    """
     return len(self.cards)
 
   # Getter/Setter
     
   def getCards(self) -> list:
+    """
+    ???
+    """
     return self.cards
   
   def setCards(self, cards) -> None:
+    """
+    ???
+    """
     self.cards = cards
     
