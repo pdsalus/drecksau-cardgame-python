@@ -19,7 +19,7 @@ class Game:
     self.deck = {
       "MudCard": 21,
       "RainCard": 4,
-      "BardCard": 9,
+      "BarnCard": 9,    #Von BardCard zu BarnCard gewechseld
       "LightningCard": 4,
       "LightningRodCard": 4,
       "FarmerCleansCard": 8,
