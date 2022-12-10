@@ -8,13 +8,6 @@ class ActionCard(Card):
     super().__init__(game)
     self.target_self = True
 
-  def execute(self, player) -> list:
-    target = None
-    while(not self.condition(target)):
-      target = self.determineTarget(player)
-    
-    target = self.action(target)
-    return target
 
   @abstractmethod
   def action(self, target):

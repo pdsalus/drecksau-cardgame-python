@@ -15,15 +15,28 @@ class Player:
 
   def makeTurn(self) -> None:
     if(self.canMakeTurn):
-      selected_card = printNestedMsg(
-        ["\nHand cards \n---", 
-        [card.getName() for card in self.hand.getCards()]],
-        is_select=True
-      )
+      selected_card_index = None
+      selected_card = None
+      can_use_card = False
+      while(not can_use_card):
+        # Select card to play
+        selected_card_index = printNestedMsg(
+          ["\nHand cards \n---", 
+          [card.getName() for card in self.hand.getCards()]],
+          is_select=True
+        )
+        selected_card = self.hand.getCards()[selected_card_index]
+
+        # Select target to apply card to
+        effect_target = selected_card.determineTarget(self)
+        if(selected_card.condition(effect_target)):
+          can_use_card = True
       
-      target = self.hand.getCards()[selected_card].execute(self)
+      # Apply card effect
+      end_target = selected_card.action(effect_target)
+
       # Add played card to target stack
-      target.add(self.hand.drawOne(selected_card))
+      end_target.add(self.hand.drawOne(selected_card_index))
       # Draw new card 
       self.hand.add(self.game.getNewCards().draw())
     
