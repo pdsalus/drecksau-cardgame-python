@@ -8,8 +8,9 @@ __email__      = "schlilis@students.zhaw.ch"
 __status__     = "Waiting for review"
 
 from Menu import printWarning
-from card.MudCard import MudCard
 from card.PigCard import PigCard
+from card.MudCard import MudCard
+from card.BarnCard import BarnCard
 
 
 class Stack:
