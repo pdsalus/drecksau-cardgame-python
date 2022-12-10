@@ -1,52 +1,34 @@
-# Projekt: Drecksau
+# Drecksau
+<br>
 
+> ZHAW PM1: Projekt 3 
+<br>
 
 ## Ziel: <br>
-Eine Textversion des Kartenspiels "Drecksau".
+Eine Textversion des Kartenspiels "Drecksau". 
+<br>
 
-
+**Abgabe-Deadline:** Sonntag, 11.12.2022 23:59 Uhr
+<br>
 
 ## Rollen:
+</br>
 
-
-| Rolle      | Kürzel | E-Mail |
+| Rolle      | Name & Kürzel |  |
 | -----------                   | ----------- | ----------- |
-| Product-Owner                 | Title       |  Email      |
-| Entwicklung & Dokumentation   | Text        |  Email      |
-| Entwickler                    | Title       |  Email      |
-|   **Kontakt**   |       |
-| Product-Owner                 |  xy         | Email       |
+| Product-Owner                 | Sigrist Loris (sigrilo1)          |
+| Entwicklung & Dokumentation   | Schliewe Lisa Marie (schlilis)    |
+| Entwickler                    | Salustowicz Piotr (saluspio)      |
+|   **Kontakt**                 |                                   | 
+| Product-Owner                 | Sigrist Loris (sigrilo1)| sigrilo1@students.zhaw.ch |
+</br>
 
 
- ## Abgabe-Deadline: 
-Sonntag, 11.12.2022 23:59 Uhr
 
-<br>
+# Spielablauf  & Spielbeschrieb
+</br>
 
-# Anforderungen: 
-Eine Textversion des Kartenspiels "Drecksau". <br>
-**mit folgenden Spielregeln:**
-- Das Spiel soll mit 2 bis 4 Spielern gespielt werden können.
-- Die auf dem Tisch abgelegten Karten sollen nach jedem Zug neu angezeigt werden
-- Wenn ein Spieler an der Reihe ist sollen zusätzlich seine Karten angezeigt werden 
-- Jeder Spieler kann Karten aufnehmen und ablegen.
-<br>
-
-**Zusätzliche Anforderungen:**
-
-- Nur Module / Konstrukte nutzen die in Prog1 und Prog2 durchgenommen wurden.
-<br>
-
-- **Clean Code Anforderungen:** Funktionen/ Methoden sollen: <br>
-  - kurz sein
-  - nur eine Aufgabe erledigen
-  - nur Code auf der gleichen Abstraktionsebene enthalten
-  - keinen doppelten Code enthalten
-  - beschreibende Namen verwenden
-  - nur gewollte, auf das Minimum reduzierte, Seiteneffekte enthalten
-  - maximal 4 Argumente enthalten
-
-# Spielablauf
+### **Spielregeln**
 - Jeder Spieler erhält Schweinekarten. <br>
   - Bei 2 Spielern: jeder 5 Karten. Bei 3 Spielern: jeder 4 Karten. Bei 4 Spielern: jeder 3 Karten.
 
@@ -65,7 +47,7 @@ Dies gilt als Zug - d.h. Dann ist der nächste Spieler dran.
 
 <br>
 
-### Spielkarten
+### **Spielkarten**
 <br>
 
 -  **12 doppelseitige Schweinekarten** <br>
@@ -87,20 +69,53 @@ kann an Stall in dem eine Drecksau ist, angelegt werden und blockt die Bauer-sch
 
 <br> 
 
-## Verantwortlichkeiten, Kommunikationsmedium und Terminabsprachen:
+
+# Anforderungen, Planung und Umsetzung
+<br> 
+
+## Anforderungen: 
+Eine Textversion des Kartenspiels "Drecksau" mit Python. <br>
+**mit folgenden Spielregeln:**
+</br>
+
+- Das Spiel soll mit 2 bis 4 Spielern gespielt werden können.
+- Die auf dem Tisch abgelegten Karten sollen nach jedem Zug neu angezeigt werden
+- Wenn ein Spieler an der Reihe ist sollen zusätzlich seine Karten angezeigt werden 
+- Jeder Spieler kann Karten aufnehmen und ablegen.
+<br>
+
+**Zusätzliche Anforderungen:**
+<br>
+
+- Nur Module / Konstrukte nutzen die in Prog1 und Prog2 durchgenommen wurden.
+<br>
+
+- **Clean Code Anforderungen:** Funktionen/ Methoden sollen: <br>
+  - kurz sein
+  - nur eine Aufgabe erledigen
+  - nur Code auf der gleichen Abstraktionsebene enthalten
+  - keinen doppelten Code enthalten
+  - beschreibende Namen verwenden
+  - nur gewollte, auf das Minimum reduzierte, Seiteneffekte enthalten
+  - maximal 4 Argumente enthalten
+</br>
+
+
+## **Verantwortlichkeiten, Kommunikationsmedium & Termine**:
 Wir haben die **Aufgaben** wie folgt verteilt: <br>
-**Loris:**  <br>
-**Piotr:** <br>
-**Lisa:**  <br>
+- Loris & Lisa stellen die Grundstruktur des Spiels bereit. 
+- 
+-
+
+<br>
 
 **Kommunikationsmedium:** Teamschat <br> 
-**Besprechungstermine:** Meetings: 26.11.2022 <br> 
-**Schlussbesprechung:** 
-<br> 
+**Besprechungstermine:** Meetings: 26.11.2022, 03.12.2022 <br> 
+**Schlussbesprechung:** 11.12.2022
 <br> 
 
-
-## Aufbau
+## **Grundaufbau**
+</br>
 
 ```
 Game:
@@ -159,49 +174,59 @@ Stack:
   draw(amount) -> void
   view() -> void
 ```
+</br>
 
-
-
-## Vorgehen: 
+## **Vorgehen:** 
+</br>
 
 - ✔ Rollen festlegen
-- ✔ 
-
-```yml
-
-```
-
-
-- ✔ 
-- ✔ 
-- ✔ 
-- ✔ :
-  - [x]
-<br>
+- ✔ Grundklassen erstellt 
+  - [x] Menu
+  - [x] Game 
+  - [x] Player
+  - [x] Card
+- ✔ Karten hinzufügen
+  - [x] Schweinekarten
+  - [x] Matschkarten
+  - [x] Regenkarte
+  - [x] Stallkarte
+  - [ ] Blitzkarte
+  - [ ] Blitzableiterkarte
+  - [ ] Bauer-schrubbt-die-Sau-Karte
+  - [ ] Bauer-ärger-dich-Karte
+- [ ] Funktionen erfüllt? 
+- [ ] Tests 
+- [ ] Zusätzliche Aktionskarte hinzufügen
+- [ ] Blitzdrecksau implementieren
+- [ ] Tests 
 <br>
 
 ## Zusätzliche Überlegungen, Absprachen und Problematiken: 
 <br>
 
-- Edge Case zwei Karten auf Aufnahmestapel -> Spieler kann keine seiner Karten spielen und muss somit drei aufnehmen...
+- Edge-Case: Wenn nur noch 2 Karten auf dem Ablagestapel liegen und ein Spieler keine seiner Karten spielen kann und somit 3 Karten aufnehmen muss 
+<br>
+[ ] gelöst
+<br>
 - Einheitlicher Weg um verschachtelten output zu printen [printNestedMsg(msg)] 
-- !! "In  einem  zweiten  Schritt,  überlegen  und implementieren Sie eine Erweiterung der Spiellogik (eine weitere Aktionskarte)".
-
-
-
+<br>
+- "In  einem  zweiten  Schritt,  überlegen  und implementieren Sie eine Erweiterung der Spiellogik (eine weitere Aktionskarte)". <br>
+[ ] für Karte entschieden [ ] Karte implementiert 
+<br>
 - In der Anleitung ist " Blitzdrecksau " beschrieben, in der Variante wird mit 4 Spielkarten auf der Hand gespielt. <br>
-Wollen wir dies ebenfalls implementieren? Also eine variable Spielkartenanzahl?
-- Es wird im Uhrzeigersinn gespielt, die kleinste Drecksau beginnt. Wer an der Reihe ist, spielt eine seiner Handkarten aus. <br>
-Wollen wir eine Alterabfrage einbauen? 😅
-- Matschkarte: "Der Spieler ruft laut „Drecksau!“". Machen wir da auch einen "Ausruf" draus?
-- Game als Singleton umsetzen oder als Argument weitergeben?
-
+[ ] Umsetzung besprochen & implementiert 
+<br>
+- Matschkarte: "Der Spieler ruft laut „Drecksau!“". Machen wir da auch einen "Ausruf" draus? <br>
+[ ] entschieden [ ] implementiert 
+- Game als Singleton umsetzen oder als Argument weitergeben? <br>
+[ ] besprochen 
 <br>
 
-> # Hinweise für Bewertung: <br>
+## Rückblick:
+<br>
 
-<br> 
-
+## Ausblick: Mögliche Erweiterungen / Verbesserungen
+<br>
 
 
 
