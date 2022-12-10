@@ -9,7 +9,7 @@ __status__     = "Waiting for review"
 
 from card.Card import Card
 from Menu import printNestedMsg, printError
-from abc import abstractmethod
+from abc import abstractmethod. #wir dürfen dieses Modul verwenden
 
 class ActionCard(Card):
 
