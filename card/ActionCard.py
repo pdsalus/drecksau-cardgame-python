@@ -14,21 +14,33 @@ from abc import abstractmethod
 class ActionCard(Card):
 
   def __init__(self, game) -> None:
+    """
+    ???
+    """
     super().__init__(game)
     self.target_self = True
 
 
   @abstractmethod
   def action(self, target):
+    """
+    ???
+    """
     printError("Action method of card [" + self.__class__ + "] needs to be implemented")
   
   
   @abstractmethod
   def condition(self, target) -> bool:
+    """
+    ???
+    """
     printError("Condition method of card [" + self.__class__ + "] needs to be implemented")
 
 
-  def determineTarget(self, player):    
+  def determineTarget(self, player):
+    """
+    ???
+    """
     # TODO like most inputs, these also needs hardening
 
     # Select player to apply card on
