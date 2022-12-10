@@ -7,6 +7,7 @@ __maintainer__ = "Schliewe Lisa-Marie"
 __email__      = "schlilis@students.zhaw.ch"
 __status__     = "Waiting for review"
 
+import random
 from Menu import printWarning
 from card.PigCard import PigCard
 from card.MudCard import MudCard
@@ -23,11 +24,15 @@ class Stack:
     self.game = game
 
   
-  def shuffle(self) -> None:
+  def shuffle(self, eagerness=2) -> None:
     """
     ???
     """
-    pass
+    for turn in range(eagerness):
+      for i in range(len(self.cards)):
+        random_index = random.randrange(0,len(self.cards)-1)
+        self.cards.insert(random_index, self.cards[i])
+        self.cards.pop(i if i<random_index else min(len(self.cards)-1, i+1))
 
   def draw(self, amount=1) -> list:
     """

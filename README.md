@@ -221,6 +221,7 @@ Stack:
 - Game als Singleton umsetzen oder als Argument weitergeben? <br>
 [ ] besprochen 
 <br>
+- shuffle 
 
 ## Rückblick:
 <br>
@@ -228,7 +229,9 @@ Stack:
 ## Ausblick: Mögliche Erweiterungen / Verbesserungen
 <br>
 
+# Anmerkung zur Benutzung / Bewertung 
 
+- Für das Programm ist mindestens die Pythonversion 3.9 nötig 
 
 
 
