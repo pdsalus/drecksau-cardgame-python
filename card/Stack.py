@@ -1,6 +1,7 @@
-
+from Menu import printWarning
 from card.MudCard import MudCard
 from card.PigCard import PigCard
+
 
 class Stack:
   
@@ -46,7 +47,7 @@ class Stack:
         self.add(card_constructor(self.game))
     
     else:
-      print("Could not add card of type [", type, "] to new cards. Card type seems to be missing")
+      printWarning("Could not add card of type ["+ type +"] to new cards. Card type seems to be missing")
     
     
   def length(self) -> int:
