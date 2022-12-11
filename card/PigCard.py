@@ -21,7 +21,7 @@ class PigCard(Card):
 
 
   def print(self) -> None:
-    """ Prints the dirty statu indication, next to the pig.
+    """ Prints the dirty status indication, next to the pig.
     """
     super().print("dirty " if self.dirty else "clean ")
 
@@ -30,7 +30,7 @@ class PigCard(Card):
 
   # Getter/Setter
   def isDirty(self) -> bool:
-    """ Check dirt status of pig.
+    """ Check dirt-status of pig.
 
     Returns:
         bool: True = pig is dirty | False = pig is clean
@@ -39,7 +39,7 @@ class PigCard(Card):
 
   
   def setDirty(self, dirty) -> None:
-    """ Sets the status of the pig to dirty or clean. (Boolen)
+    """ Sets the status of the pig to dirty or clean. (Boolean)
     """
     self.dirty = dirty
 
