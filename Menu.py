@@ -6,7 +6,8 @@ __version__    = "1.2"
 __maintainer__ = "Schliewe Lisa-Marie"
 __email__      = "schlilis@students.zhaw.ch"
 __status__     = "Waiting for review"
-__description__= "File containing the printed menu."
+__description__= "File containing the main print funktions of the game."
+
 
 import os
 
@@ -54,8 +55,6 @@ def printNestedMsg(msg, is_select=False, level=0) -> int:
 
   return None
 
-  
-
 
 def clear_console() -> None:
   """
@@ -82,6 +81,7 @@ def printError(msg:str) -> None:
 
 import termios
 import sys, tty # Oh nooo more imports that are not from the main course. We have to atleast explain what thay do and why we used them. Can it work with out?
+
 def getch():
     """
     ???
