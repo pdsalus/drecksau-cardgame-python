@@ -6,7 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Sigrist Loris"
 __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
-__description__= "File containing the class card. On this class all the other cards are build on."
+__description__= "File containing the class 'card'. On top of this class all the other cards are build on."
 
 
 import card.Stack as stack_module 
