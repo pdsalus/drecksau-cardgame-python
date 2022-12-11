@@ -6,7 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Sigrist Loris"
 __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
-__description__= "File containing the main game logic"
+__description__= "File containing the main game logic."
 
 from card.Stack import Stack
 from Player import Player
