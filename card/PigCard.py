@@ -8,6 +8,7 @@ __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
 __description__= "This file contains the 'PigCard' class. This class is build on top of the 'Card' class."
 
+
 from card.Card import Card
 
 
@@ -28,6 +29,7 @@ class PigCard(Card):
   def isDirty(self) -> bool:
     return self.dirty
 
+  
   def setDirty(self, dirty) -> None:
     self.dirty = dirty
 
