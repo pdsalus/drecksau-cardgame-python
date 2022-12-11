@@ -8,6 +8,7 @@ __email__      = "schlilis@students.zhaw.ch"
 __status__     = "Waiting for review"
 __description__= "Main file containing the player class and it's funktions."
 
+
 from card.Stack import Stack
 from Menu import printNestedMsg
 
@@ -105,6 +106,7 @@ class Player:
     self.pigs.clear()
     self.pigs.addNewCard("PigCard", amount)
 
+    
   def shouldExecSelected(self):
     exec_card = printNestedMsg([
           "\nWould you like to execute the card, or just exchange it for a new one",
@@ -117,8 +119,10 @@ class Player:
   def getName(self) -> str:
     return self.name
 
+  
   def getPigs(self) -> list:
     return self.pigs
+  
   
   def setPigs(self, pigs) -> None:
     self.pigs = pigs
