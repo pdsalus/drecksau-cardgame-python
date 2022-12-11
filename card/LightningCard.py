@@ -19,22 +19,23 @@ class LightningCard(ActionCard):
   def __init__(self, game) -> None:
     super().__init__(game)
     self.type = "LightningCard"
+    self.target_self = False
 
   def action(self, target) -> None:
     """ Description in the ActionCard class
     """
-    #target.getChildren().remove('LightningCard')
-    self.game.getPlayedCards().add(pig_card.getChildren().drawOneOfType(BarnCard))
-    for Child_of_target in target.getChildren():
-      if type(Child_of_target) == FarmerIsMadCard:
-        #target.getChildren().remove('FarmerIsMadCard')
-        self.game.getPlayedCards().add(pig_card.getChildren().drawOneOfType(FarmerIsMadCard))
+
+    self.game.getPlayedCards().add(target.getChildren().drawOneOfType(BarnCard))
+    
+    if(target.hasChildOfType(FarmerIsMadCard)):
+      self.game.getPlayedCards().add(target.getChildren().drawOneOfType(FarmerIsMadCard))
+    
     return self.game.getPlayedCards()
 
   def condition(self, target) -> bool:
     """ Description in the ActionCard class
     """
-    if(type(target) == PigCard and not target.hasChildOfType(LightningRodCard)):
+    if(type(target) == PigCard and target.hasChildOfType(BarnCard) and not target.hasChildOfType(LightningRodCard)):
       return True
     else:
       printWarning("Lightning Card can only be applied to an Barn, with out a LightingRod")
