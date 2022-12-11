@@ -10,6 +10,7 @@ __status__     = "Waiting for review"
 from card.ActionCard import ActionCard
 from Menu import printWarning
 from card.PigCard import PigCard
+from card.FarmerIsMadCard import FarmerIsMadCard
 
 class FarmerCleansCard(ActionCard):
 
