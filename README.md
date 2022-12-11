@@ -193,7 +193,7 @@ Stack:
   - [x] Bauer-schrubbt-die-Sau-Karte
   - [x] Bauer-ärger-dich-Karte
 - [x] Funktionen erfüllt?
-- [ ] Zusätzliche Aktionskarte hinzufügen
+- [x] Zusätzliche Aktionskarte hinzufügen
 - [ ] Blitzdrecksau implementieren
 - [ ] Tests 
 
@@ -206,18 +206,16 @@ Stack:
 
 - Edge-Case: Wenn nur noch 2 Karten auf dem Ablagestapel liegen und ein Spieler keine seiner Karten spielen kann und somit 3 Karten aufnehmen muss 
 <br>
-[ ] gelöst
+[x] gelöst
 <br>
 - Einheitlicher Weg um verschachtelten output zu printen [printNestedMsg(msg)] 
 <br>
 - "In  einem  zweiten  Schritt,  überlegen  und implementieren Sie eine Erweiterung der Spiellogik (eine weitere Aktionskarte)". <br>
-[x] für Karte entschieden [ ] Karte implementiert 
+[x] für Karte entschieden [x] Karte implementiert 
 <br>
 - In der Anleitung ist " Blitzdrecksau " beschrieben, in der Variante wird mit 4 Spielkarten auf der Hand gespielt. <br>
 [x] Umsetzung besprochen [ ] implementiert 
 <br>
-- Matschkarte: "Der Spieler ruft laut „Drecksau!“". Machen wir da auch einen "Ausruf" draus? <br>
-[ ] entschieden [ ] implementiert 
 - Game als Singleton umsetzen oder als Argument weitergeben? <br>
 [ ] besprochen 
 <br>
