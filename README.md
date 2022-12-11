@@ -1,12 +1,14 @@
-# Drecksau
+# **Drecksau**
 <br>
 
-> ZHAW PM1: Projekt 3 
+     ZHAW PM1: Projekt 3 
 <br>
 
-## Ziel: Eine Textversion des Kartenspiels "Drecksau". <br>
+## Ziel: 
 
-**Abgabe-Deadline:** Sonntag, 11.12.2022 23:59 Uhr
+- Eine Textversion des Kartenspiels "Drecksau". <br>
+
+- **Abgabe-Deadline:** Sonntag, 11.12.2022 23:59 Uhr
 <br>
 <br>
 
@@ -22,11 +24,12 @@
 |   **Kontakt**                 |                                   | 
 |   Rolle                       | Name & Kürzel                     | E-Mail
 | Product-Owner                 | Sigrist Loris (sigrilo1)| sigrilo1@students.zhaw.ch |
-</br>
 
+<br>
+<br>
 
-
-# Spielablauf  & Spielbeschrieb <br>
+# ***Spielablauf  & Spielbeschrieb*** <br>
+<br>
 
 ### **Spielkarten**
 <br>
@@ -47,9 +50,11 @@ kann an einen Stall angelegt werden und schützt diesen vor der Blitzkarte <br>
 hiermit kann man eine beliebige Drecksau eines Mitspielers wieder sauber schrubben <br>
 - **4 Bauer-ärger-dich-Karten** <br>
 kann an Stall in dem eine Drecksau ist, angelegt werden und blockt die Bauer-schrubbt-die-Sau-Karte ab <br>
-<br> 
+<br>
+<br>
 
 ### **Spielregeln**
+<br>
 - Jeder Spieler erhält Schweinekarten.
   - Bei 2 Spielern: jeder 5 Karten. Bei 3 Spielern: jeder 4 Karten. Bei 4 Spielern: jeder 3 Karten.
 
@@ -67,14 +72,14 @@ Dies gilt als Zug - d.h. Dann ist der nächste Spieler dran.
 - Gewinner ist: wer zuerst alle Sauberschweine zu Dreckssäuen gemacht hat. 
 
 <br>
+<br>
 
-
-# Anforderungen, Planung und Umsetzung <br> 
+# ***Anforderungen und Planung*** <br> 
 
 ## Anforderungen: 
 Eine Textversion des Kartenspiels "Drecksau" mit Python. <br>
 **mit folgenden Spielregeln:**
-</br>
+<br>
 
 - Das Spiel soll mit 2 bis 4 Spielern gespielt werden können.
 - Die auf dem Tisch abgelegten Karten sollen nach jedem Zug neu angezeigt werden
@@ -95,23 +100,38 @@ Eine Textversion des Kartenspiels "Drecksau" mit Python. <br>
   - beschreibende Namen verwenden
   - nur gewollte, auf das Minimum reduzierte, Seiteneffekte enthalten
   - maximal 4 Argumente enthalten
-</br>
-</br>
-
-## **Verantwortlichkeiten, Kommunikationsmedium & Termine**:
-Wir haben die **Grundaufgaben** wie folgt verteilt: <br>
-- Loris & Lisa stellen die Grundstruktur des Spiels bereit. 
-- Piotr implementiert die Karten und erstellt eine zusätzliche Karte
-
+<br>
 <br>
 
-**Kommunikationsmedium:** Teamschat <br> 
-**Besprechungstermine:** Meetings: 26.11.2022, 03.12.2022 <br> 
-**Schlussbesprechung:** 11.12.2022
-<br> 
-
-## **Grundaufbau**
+## **Planung: Aufgabenverteilung, Kommunikationsmedium & Termine**:
 <br>
+
+  Grundlegend haben wir folgende Organisation festgelegt:
+  <br>
+  
+  - Kommunikationsmedium:Teamschat <br> 
+  - Besprechungstermine: Meetings: 26.11.2022, 03.12.2022 <br> 
+  - Schlussbesprechung: 11.12.2022
+
+Wir haben die *Grundaufgaben* wie folgt verteilt: <br>
+- Loris & Lisa stellen die Grundstruktur des Spiels bereit. <br>
+- Piotr implementiert die Karten und erstellt eine zusätzliche Karte <br>
+
+In einem nächsten Schritt haben wir noch folgende *Aufgaben* verteilt: 
+  - Loris: Code Kontrolle, Debugging, Tests 
+  - Lisa: Dokumentation 
+  - Piotr: Testen
+
+<br>
+<br>
+
+# ***Umsetzung***
+<br>
+
+## **Grundaufbau:**
+> Beschreibungen im Code/in den Kommentaren
+<br>
+
 
 ```
 Game:
@@ -170,10 +190,10 @@ Stack:
   draw(amount) -> void
   view() -> void
 ```
-</br>
+<br>
 
 ## **Vorgehen:** 
-</br>
+<br>
 
 - ✔ Rollen festlegen
 - ✔ Aufgaben verteilen
@@ -193,51 +213,50 @@ Stack:
   - [x] Bauer-ärger-dich-Karte
 - [x] Funktionen erfüllt?
 - [x] Zusätzliche Aktionskarte hinzufügen
-- [ ] Blitzdrecksau implementieren
+- [x] Blitzdrecksau implementieren
 - [ ] Tests 
 
-
-
 <br>
 
-## Zusätzliche Überlegungen, Absprachen und Problematiken: 
+## Zusätzliche Überlegungen, Absprachen/Problematiken: 
 <br>
 
-- Edge-Case: Wenn nur noch 2 Karten auf dem Ablagestapel liegen und ein Spieler keine seiner Karten spielen kann und somit 3 Karten aufnehmen muss 
-<br>
-
+- Edge-Case: Wenn nur noch 2 Karten auf dem Ablagestapel liegen und ein Spieler keine seiner Karten spielen kann und somit 3 Karten aufnehmen muss  
   [x] gelöst <br>
 
-- Einheitlicher Weg um verschachtelten output zu printen [printNestedMsg(msg)] 
-<br>
+- Einheitlicher Weg um verschachtelten output zu printen [printNestedMsg(msg)]  
+[x] gelöst <br>
 
-- "In  einem  zweiten  Schritt,  überlegen  und implementieren Sie eine Erweiterung der Spiellogik (eine weitere Aktionskarte)".
-<br>
-
+- "In  einem  zweiten  Schritt,  überlegen  und implementieren Sie eine Erweiterung der Spiellogik (eine weitere Aktionskarte)".  
   [x] für Karte entschieden <br>
   [x] Karte implementiert <br>
 
-- In der Anleitung ist " Blitzdrecksau " beschrieben, in der Variante wird mit 4 Spielkarten auf der Hand gespielt. <br>
+- In der Anleitung ist " Blitzdrecksau " beschrieben, in der Variante wird mit 4 Spielkarten auf der Hand gespielt.  
   [x] Umsetzung besprochen <br> 
-  [ ] implementiert 
+  [x] implementiert 
 <br>
 
-- Game als Singleton umsetzen oder als Argument weitergeben? <br>
-[ ] besprochen <br>
+- Game als Singleton umsetzen oder als Argument weitergeben?  
+  [x] besprochen <br>
 <br>
 
-- Shuffle:  Da die Karten nach einem 'Shuffle-Durchgang' noch nicht vollständig gemischt waren, lässt sich an Hand der 'eagerness' die Anzahl Shuffle Durchgänge bestimmen. 
+- Shuffle:  Da die Karten nach einem 'Shuffle-Durchgang' noch nicht vollständig gemischt waren, lässt sich an Hand der 'eagerness' die Anzahl Shuffle Durchgänge bestimmen.  
+  [x] Umsetzung besprochen <br> 
+  [x] implementiert 
+<br>
+
 
 ## Rückblick / Ausblick: Mögliche Erweiterungen / Verbesserungen
-- Rückblickend... <br>
+- **Rückblickend...** <br>
 ...lässt sich sagen, dass wir, wie wahrscheinlich jedes Team, bei jedem Projekt, gerade gegen den Schluss etwas mehr Zeit hätten gebrauchen können. 
 
-- Mögliche Verbesserungen: <br>
-     sehen wir vorallem in der Darstellung des 'Spielbrettes'. Dies übersichtlich und funktional zu gestalten, war, durch die Einschränkungen der Module etwas schwierig.
+- **Mögliche Verbesserungen:** <br>
+     sehen wir vorallem in der Darstellung des 'Spielbrettes'. <br>
+     Dies übersichtlich und funktional zu gestalten, war, durch die Einschränkungen der Module etwas schwierig.
 <br>
 <br>
 
-# Anmerkung zur Benutzung / Bewertung 
+# ***Anmerkung zur Benutzung / Bewertung***
 <br>
 
 > **Für das Programm ist mindestens die Pythonversion 3.9 nötig**
