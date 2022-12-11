@@ -62,6 +62,23 @@ class Stack:
     return drawn
 
 
+  def drawOneOfType(self, type):
+    """Returns first card, which is instance of passed type
+
+    Args:
+        type (Type): Class type to check against
+
+    Returns:
+        [Card]: Desired card in a list or empty list
+    """
+    first_of_type = None
+    for i, card in enumerate(self.cards):
+      if(type(card) == type):
+        first_of_type = i
+        break
+
+    return [self.drawOne(first_of_type)] if first_of_type != None else []
+
   def view(self) -> None:
     """ Print all cards and their attachments
     """
