@@ -4,7 +4,7 @@ __credits__    = {"Schliewe Lisa-Marie": ["Implementation"], "Sigrist Loris": ["
 __license__    = "NO"
 __version__    = "1.2"
 __maintainer__ = "Sigrist Loris"
-__email__      = "schlilis@students.zhaw.ch"
+__email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
 
 from card.ActionCard import ActionCard
