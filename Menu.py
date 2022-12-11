@@ -13,8 +13,13 @@ import os
 
 
 def select(range) -> int:
-  """
-  ???
+  """ Ask user to input a number which falls into the given range.
+
+  Args:
+      range (int|list): int -> Max number of the range [0,max] | list -> [min,max]
+
+  Returns:
+      int: Selected number
   """
   minimum = 0 if type(range)==int or (type(range)==list and len(range)==1) else range[0]
   if(type(range)==int):
@@ -37,8 +42,31 @@ def select(range) -> int:
 
   
 def printNestedMsg(msg, is_select=False, level=0) -> int:
-  """
-  ???
+  """ Prints a nested message to the console and optionally treats the first layer as select choices.
+  Nested Message example structure:
+    [
+      "Some str",
+      [
+        "Option1", 
+        "Option2"
+      ]
+    ]
+  or:
+    [
+      "Some String"
+      [
+        ["Sub str 1",[...]],
+        ["Sub str 2",[...]]
+      ]
+    ]
+
+  Args:
+      msg (_type_): Message to print
+      is_select (bool, optional): Should the first level be treated as select options. Defaults to False.
+      level (int, optional): You generally dont need to pass this argument, as it is used in the recursive execution. Defaults to 0.
+
+  Returns:
+      int: None | Selection if is_select
   """
   if(type(msg) == list):
     #if level==0:
@@ -59,8 +87,7 @@ def printNestedMsg(msg, is_select=False, level=0) -> int:
 
 
 def clear_console() -> None:
-  """
-  ???
+  """ Clears all console output.
   """
   os.system('cls') if os.name in ('nt', 'dos') else os.system('clear')
 
