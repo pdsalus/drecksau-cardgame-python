@@ -8,6 +8,7 @@ __email__      = "schlilis@students.zhaw.ch"
 __status__     = "Waiting for review"
 __description__= "Main file to run the game. Run this file to play the game."
 
+
 from Game import Game
 
 
