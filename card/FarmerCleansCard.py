@@ -8,10 +8,12 @@ __email__      = "saluspio@students.zhaw.ch"
 __status__     = "Waiting for review"
 __description__= "This file contains the 'FarmerCleansCard' class. This class is build on top of the 'ActionCard' class."
 
+
 from card.ActionCard import ActionCard
 from Menu import printWarning
 from card.PigCard import PigCard
 from card.FarmerIsMadCard import FarmerIsMadCard
+
 
 class FarmerCleansCard(ActionCard):
 
@@ -20,10 +22,12 @@ class FarmerCleansCard(ActionCard):
     self.type = "FarmerCleansCard"
     self.target_self = False
 
+    
   def action(self, target) -> None:
     target.setDirty(False)
     return self.game.getPlayedCards()
 
+  
   def condition(self, target) -> bool:
     if(type(target) == PigCard and target.isDirty() and not target.hasChildOfType(FarmerIsMadCard)):
       return True
