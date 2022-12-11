@@ -31,6 +31,6 @@ class MudStormCard(ActionCard):
     return True
 
   def determineTarget(self, player):
-    """ Change of the determineTarget funktion to target all pigs
+    """ Overrides the determineTarget funktion in the ActionCard class to target all pigs
     """
     return None
