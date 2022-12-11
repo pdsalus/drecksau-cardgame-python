@@ -8,9 +8,11 @@ __email__      = "saluspio@students.zhaw.ch"
 __status__     = "Waiting for review"
 __description__= "This file contains the 'FarmerIsMadCard' class. This class is build on top of the 'ActionCard' class."
 
+
 from card.ActionCard import ActionCard
 from card.PigCard import PigCard
 from card.BarnCard import BarnCard
+
 
 class FarmerIsMadCard(ActionCard):
   
@@ -18,14 +20,12 @@ class FarmerIsMadCard(ActionCard):
     super().__init__(game)
     self.type = "FarmerIsMadCard"
 
+    
   def action(self, target):
-    """ Description in the ActionCard class
-    """
     return target.getChildren()
 
+  
   def condition(self, target) -> bool:
-    """ Description in the ActionCard class
-    """
     if(type(target) == PigCard and target.hasChildOfType(BarnCard) and not target.hasChildOfType(FarmerIsMadCard)):
       return True
     return False
