@@ -84,6 +84,7 @@ class Stack:
 
     return [self.drawOne(first_of_type)] if first_of_type != None else []
 
+
   def view(self) -> None:
     """ Print all cards and their attachments
     """
@@ -137,7 +138,8 @@ class Stack:
     """
     return len(self.cards)
 
-
+  def getInfo(self) -> list:
+    return [card.getInfo() for card in self.cards]
 
   # Getter/Setter
     

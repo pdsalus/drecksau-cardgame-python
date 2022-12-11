@@ -46,6 +46,13 @@ class Card:
     return " ".join(re.split("(?=[A-Z])", self.type)).strip()
 
 
+  def getInfo(self) -> list:
+    info = []
+    info.append(self.getName())
+    info.append(self.children.getInfo())
+    return info
+
+
   def hasChildOfType(self, cardType) -> bool:
     """ Check if any attachment has the passed type.
 
