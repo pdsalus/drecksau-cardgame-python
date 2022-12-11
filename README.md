@@ -104,7 +104,7 @@ Eine Textversion des Kartenspiels "Drecksau" mit Python. <br>
 ## **Verantwortlichkeiten, Kommunikationsmedium & Termine**:
 Wir haben die **Aufgaben** wie folgt verteilt: <br>
 - Loris & Lisa stellen die Grundstruktur des Spiels bereit. 
-- 
+- Piotr implementiert die Karten und ertellt eine zusätzliche Karte
 -
 
 <br>
