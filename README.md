@@ -129,32 +129,43 @@ In einem nächsten Schritt haben wir noch folgende *Aufgaben* verteilt:
 <br>
 
 ## **Grundaufbau:**
-> Beschreibungen im Code/in den Kommentaren
+<br>
+
+> Beschreibungen im Code/in den Kommentaren <br>
 <br>
 
 
 ```
 Game:
-  players: [Player]
-  currentPlayer: int
-  new_cards: Stack
-  played_cards: Stack
   deck: dict
   running: bool
 
   # Setup
   reset() -> void
+  setupBoardCards() -> void
+  setupPlayers() -> void
+  setupGameMode() -> void
   addPlayer() -> bool
   setStartingPlayer() -> void
+  distributePigs() -> void
+
 
   # Play
   play() -> void
   hasWinner() -> bool
+  isWinner(player=None) -> bool
+  printGameEndMessage() -> void 
   printBoard() -> void
   printRuleset() -> void
+  addPlayedCards(cards) -> void
+  drawNewCards(amount) -> [Cards]
+
 
   # Getter/Setter
   isRunning() -> bool
+  getPlayers() -> list 
+  getNewCards() -> Stack
+  getPlayedCards() -> Stack 
 
 ```
 
@@ -165,20 +176,39 @@ Player:
   pigs: Stack
 
   makeTurn() -> void
-  canMakeTurn() -> void
+  canMakeTurn() -> bool
+  addToHand(cards) -> void
+  resetPigs(amount) -> void
+  shouldExecSelected() -> void
+
+
+  # Getter/Setter
+  getName() -> String
+  getPigs() -> list
+  setPigs() -> void
 
 ```
 
 ```
 Card:
-  type: string
-  game: Game
-  children: Stack
 
-  execute() -> bool
-  action(Card) -> None
-  condition(Card) -> String
-  determineTarget() -> Card
+  getName() -> String
+  getInfo(namePrefix="") -> list
+  hasChildOfType(cardType) -> bool
+
+
+  # Getter/Setter
+  getChildren() -> Stack
+
+```
+
+```
+ActionCard(Card):
+
+  action(target) -> Stack
+  condition(target, print_error=True) -> bool
+  determineTarget(player) -> Card
+  getTargetList(player) -> list
 
 ```
 
@@ -186,10 +216,36 @@ Card:
 Stack:
   cards: [Card]
 
-  shuffle() -> void
-  draw(amount) -> void
-  view() -> void
+  shuffle(eagerness=2) -> void
+  draw(amount=1) -> list
+  drawOne(pos) -> Card
+  drawOneOfType(cardType) -> Card
+  add(card, position="end") -> void
+  clear() -> void
+  addNewCard(type, amount=1) -> void
+  length() -> int
+  getInfo() -> list
+
+
+  # Getter/Setter
+  getCards() -> list
+  setCards() -> void
+
 ```
+
+
+```
+Menu:
+  
+
+  select(range) -> int
+  printNestedMsg(msg, is_selected=False, Level=0) -> int
+  clearConsole() -> void
+  printWarning(msg:str) -> void
+  printError(msg:str) -> void 
+
+```
+
 <br>
 
 ## **Vorgehen:** 
@@ -214,7 +270,7 @@ Stack:
 - [x] Funktionen erfüllt?
 - [x] Zusätzliche Aktionskarte hinzufügen
 - [x] Blitzdrecksau implementieren
-- [ ] Tests 
+- [x] Tests 
 
 <br>
 
@@ -248,7 +304,7 @@ Stack:
 
 ## Rückblick / Ausblick: Mögliche Erweiterungen / Verbesserungen
 - **Rückblickend...** <br>
-...lässt sich sagen, dass wir, wie wahrscheinlich jedes Team, bei jedem Projekt, gerade gegen den Schluss etwas mehr Zeit hätten gebrauchen können. 
+...lässt sich sagen, dass wir, wie wahrscheinlich jedes Team, bei jedem Projekt, gerade gegen den Schluss etwas mehr Zeit hätten gebrauchen können, für den Feinschliff und das Testing. 
 
 - **Mögliche Verbesserungen:** <br>
      sehen wir vorallem in der Darstellung des 'Spielbrettes'. <br>
