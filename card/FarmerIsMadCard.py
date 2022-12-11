@@ -26,10 +26,10 @@ class FarmerIsMadCard(ActionCard):
     return target.getChildren()
 
   
-  def condition(self, target) -> bool:
+  def condition(self, target, print_error=True) -> bool:
     if(type(target) == PigCard and target.hasChildOfType(BarnCard) and not target.hasChildOfType(FarmerIsMadCard)):
       return True
-    else:
+    elif(print_error):
       printWarning("FarmerIsMad card can only be applied to pigs that are in a barn and don't have already a FarmerIsMad card on top.")
     return False
 
