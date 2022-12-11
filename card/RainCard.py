@@ -1,5 +1,4 @@
 from card.ActionCard import ActionCard
-from card.PigCard import PigCard
 
 class RainCard(ActionCard):
   
