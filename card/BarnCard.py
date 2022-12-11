@@ -6,7 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Sigrist Loris"
 __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
-__description__=
+__description__= "This file contains the 'BarnCard' class. This class is build on top of the 'ActionCard' class."
 
 from card.ActionCard import ActionCard
 from card.PigCard import PigCard
