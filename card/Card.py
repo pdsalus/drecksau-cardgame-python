@@ -47,9 +47,9 @@ class Card:
     return " ".join(re.split("(?=[A-Z])", self.type)).strip()
 
 
-  def getInfo(self) -> list:
+  def getInfo(self, namePrefix="") -> list:
     info = []
-    info.append(self.getName())
+    info.append(namePrefix + self.getName())
     info.append(self.children.getInfo())
     return info
 

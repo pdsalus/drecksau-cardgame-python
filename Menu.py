@@ -45,6 +45,8 @@ def printNestedMsg(msg, is_select=False, level=0) -> int:
       #clear_console()
     for i, item in enumerate(msg):
       if(type(item) == list):
+        if level==1 and is_select:
+          item[0] = str(i)+": "+item[0]
         printNestedMsg(item, True if is_select and level==0 else False, level+1)
       else:
         print(("  "*level) + (str(i)+": " if is_select and level==1 else "") + str(item)) 

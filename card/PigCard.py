@@ -25,7 +25,8 @@ class PigCard(Card):
     """
     super().print("dirty " if self.dirty else "clean ")
 
-
+  def getInfo(self, namePrefix="") -> list:
+    return super().getInfo(namePrefix + ("dirty " if self.dirty else "clean "))
 
   # Getter/Setter
   def isDirty(self) -> bool:

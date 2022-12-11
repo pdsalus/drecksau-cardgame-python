@@ -65,7 +65,7 @@ class ActionCard(Card):
       selected_player = [p for p in self.game.getPlayers() if player != p][0]
     else:
       selected_player_index = printNestedMsg([
-        "Select a player, you would like to apply this card to",
+        "\nSelect a player, you would like to apply this card to",
         [player_item.getName() for player_item in self.game.getPlayers() if player != player_item]
       ], True)
       selected_player = self.game.getPlayers()[selected_player_index] 
@@ -74,9 +74,9 @@ class ActionCard(Card):
     
     # Select pig to apply card on
     selected_pig_index = printNestedMsg([
-      "Select a pig, you would like to apply the effect to",
+      "\nSelect a pig, you would like to apply the effect to",
       #TODO Should have other method than getName
-      [pig_item.getName() for pig_item in selected_player.getPigs().getCards()]
+      [pig_item.getInfo() for pig_item in selected_player.getPigs().getCards()]
     ], True)
     selected_pig = selected_player.getPigs().getCards()[selected_pig_index]
       
