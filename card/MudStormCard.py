@@ -41,6 +41,6 @@ class MudStormCard(ActionCard):
 
   
   def determineTarget(self, player):
-    """ Overrides the determineTarget funktion in the ActionCard class to target all pigs
+    """ Overrides the determineTarget funktion in the 'ActionCard' class to target all pigs.
     """
     return None
