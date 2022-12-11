@@ -17,10 +17,6 @@ from Menu import printWarning
 
 class LightningRodCard(ActionCard):
   
-  def __init__(self, game) -> None:
-    super().__init__(game)
-    self.type = "LightningRodCard"
-
     
   def action(self, target):
     return target.getChildren()

@@ -21,10 +21,6 @@ All pigs in the open have a random (50/50) chance to get dirty. This card can be
 
 class MudStormCard(ActionCard):
 
-  def __init__(self, game) -> None:
-    super().__init__(game)
-    self.type = "MudStormCard"
-
     
   def action(self, target):
     #Select all players

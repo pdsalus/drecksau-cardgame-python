@@ -16,10 +16,6 @@ from Menu import printWarning
 
 class BarnCard(ActionCard):
   
-  def __init__(self, game) -> None:
-    super().__init__(game)
-    self.type = "BarnCard"
-
     
   def action(self, target):
     return target.getChildren()

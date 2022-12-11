@@ -16,10 +16,6 @@ from card.PigCard import PigCard
 
 class MudCard(ActionCard):
 
-  def __init__(self, game) -> None:
-    super().__init__(game)
-    self.type = "MudCard"
-
     
   def action(self, target) -> None:
     target.setDirty(True)
