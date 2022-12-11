@@ -80,7 +80,16 @@ class Player:
     Returns:
         bool: True = Player can make a turn | False = No valid move
     """
-    return True
+    can_make_turn = False
+    for card in self.hand.getCards():
+      card_targets = card.getTargetList()
+
+      for potential_target in card_targets:
+        if card.condition(potential_target):
+          can_make_turn = True
+          break
+
+    return can_make_turn
 
 
   def printPigs(self) -> None:

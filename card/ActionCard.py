@@ -81,3 +81,25 @@ class ActionCard(Card):
     selected_pig = selected_player.getPigs().getCards()[selected_pig_index]
       
     return selected_pig
+
+
+  def getTargetList(self, player) -> list:
+        
+    # Return None if card doesn't need a target
+    if self.condition(None):
+      return [None]
+
+    # Return list of players pigs if player is themself the target
+    if self.target_self:
+      return player.getPigs().getCards()
+
+    # Concat list of all players pigs if they are the target 
+    else:
+      target_list = []
+      for player_item in self.game.getPlayers():
+        if(player_item != player):
+          target_list = target_list + player_item.getPigs().getCards()
+      
+      return target_list
+
+    
