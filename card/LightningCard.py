@@ -6,6 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Piotr Salustowicz"
 __email__      = "saluspio@students.zhaw.ch"
 __status__     = "Waiting for review"
+__description__= "This file contains the 'LightningCard' class. This class is build on top of the 'ActionCard' class."
 
 
 from card.ActionCard import ActionCard
