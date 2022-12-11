@@ -19,7 +19,7 @@ class Game:
     self.deck = {
       "MudCard": 21,
       "RainCard": 4,
-      "BarnCard": 9,    #Von BardCard zu BarnCard gewechseld
+      "BarnCard": 9,
       "LightningCard": 4,
       "LightningRodCard": 4,
       "FarmerCleansCard": 8,
@@ -31,9 +31,8 @@ class Game:
   # Setup
 
   def reset(self) -> None:
+    """ Reset game objects to initial state.
     """
-    ???
-    """    
     self.setupPlayers()
     self.setupBoardCards()
 
@@ -41,25 +40,26 @@ class Game:
 
 
   def setupBoardCards(self) -> None:
+    """ Initial card distribution.
     """
-    ???
-    """ 
+    # Create card stacks
     self.new_cards = Stack(self)
     self.played_cards = Stack(self)
 
+    # Fill card stacks
     for card_name, amount in self.deck.items():
       self.new_cards.addNewCard(card_name, amount)
 
     self.new_cards.shuffle()
 
+    # Deal cards to players hands
     for i in range(len(self.players)*self.handCardAmount):
       self.players[i%len(self.players)].addToHand(self.new_cards.draw())
 
 
   def setupPlayers(self) -> None:
+    """ Initialize players, their pigs and choose starting player.
     """
-    ???
-    """ 
     # Player registration
     self.players = []
     players_ready = False
@@ -77,9 +77,11 @@ class Game:
 
 
   def addPlayer(self) -> bool:
+    """ Adds a player to the game.
+
+    Returns:
+        bool: True -> Player was added | False -> No Player added (Empty user input)
     """
-    ???
-    """ 
     # Print player summary
     print("\nCurrently the following players are registered:")
     for player in self.players:
@@ -99,8 +101,7 @@ class Game:
 
      
   def setStartingPlayer(self) -> None:
-    """
-    ???
+    """ Ask user which player should start.
     """
     self.current_player = printNestedMsg([
       "Select the starting player",
@@ -110,8 +111,7 @@ class Game:
 
 
   def distributePigs(self) -> None:
-    """
-    ???
+    """ Distributes the correct amount of pigs to all players, depending on how many players there are.
     """
     for player in self.players:
       player.resetPigs(7-len(self.players))
@@ -123,30 +123,40 @@ class Game:
   # Play
 
   def play(self) -> None:
+    """ Plays out one game round for the current player, checks if they won and switches to next player.
     """
-    ???
-    """
-    currPlayer = self.players[self.current_player]
-    input("Make sure the current Player ["+currPlayer.getName()+"] has the device in front of them, then press ender to continue")
-    
     self.printBoard()
 
+    # Make sure only the current player sees their hand
+    currPlayer = self.players[self.current_player]
+    input("Make sure the current Player ["+currPlayer.getName()+"] has the device in front of them, then press enter to continue")
+    
+    # Execute turn for current player
     self.players[self.current_player].makeTurn()
 
-    if self.hasWinner():
+    # Check if they won
+    if self.isWinner():
       #TODO Replay functionality
       self.running = False
     
+    # Else switch current player to next
     else:
       self.current_player = self.current_player+1 if self.current_player+1<len(self.players) else 0
 
 
-  def hasWinner(self, player=None) -> bool:
+  def isWinner(self, player=None) -> bool:
+    """ Checks if player has won the game.
+
+    Args:
+        player (Player, optional): Player to check winning condition for. Defaults to current player.
+
+    Returns:
+        bool: Whether player has won or not
     """
-    ???
-    """
+    # Set player to current player if none was passed
     player = player if player != None else self.players[self.current_player]
 
+    # Check if all pigs of the player are dirty
     all_dirty = True
     for pig in player.getPigs().getCards():
       if not pig.isDirty():
@@ -157,8 +167,7 @@ class Game:
 
 
   def printBoard(self) -> None:
-    """
-    ???
+    """ Prints all pig cards and their attachments to the console.
     """
     clear_console()
     print("Board cards", "\n---")
@@ -169,22 +178,28 @@ class Game:
 
 
   def printRuleset(self) -> None:
-    """
-    ???
-    """
     pass
   
 
   def addPlayedCards(self, cards) -> None:
-    """
-    ???
+    """ Add a card to the played cards pile.
+
+    Args:
+        cards ([Card]): List of or single card
     """
     self.played_cards.add(cards)
   
   
   def drawNewCards(self, amount) -> list:
-    """
-    ???
+    """ Draws a given amount of cards from the new cards pile.
+        If the desired amount of cards exceeds the amount of cards in this stack, 
+        the played cards are reshuffled and reused as the new cards pile. 
+
+    Args:
+        amount (int): Number of cards to draw 
+
+    Returns:
+        [Card]: Drawn cards
     """
     # If there are enough cards in the stack, just return the desired amount of cards
     if self.new_cards.length() > amount:
@@ -206,25 +221,13 @@ class Game:
 
   # Getter/Setter
   def isRunning(self) -> bool:
-    """
-    ???
-    """
     return self.running
     
   def getPlayers(self) -> list:
-    """
-    ???
-    """
     return self.players
 
   def getNewCards(self) -> Stack:
-    """
-    ???
-    """
     return self.new_cards
 
   def getPlayedCards(self) -> Stack:
-    """
-    ???
-    """
     return self.played_cards

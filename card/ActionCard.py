@@ -14,32 +14,44 @@ from abc import abstractmethod #wir dürfen dieses Modul verwenden
 class ActionCard(Card):
 
   def __init__(self, game) -> None:
-    """
-    ???
-    """
     super().__init__(game)
     self.target_self = True
 
 
   @abstractmethod
   def action(self, target):
-    """
-    ???
+    """ Execute action the card performs on other cards and end target determination.
+
+    Args:
+        target (Card): Target the cards should be applied on
+
+    Returns:
+        Stack: End target, where the card will be placed after executing the action
     """
     printError("Action method of card [" + self.__class__ + "] needs to be implemented")
   
   
   @abstractmethod
   def condition(self, target) -> bool:
-    """
-    ???
+    """ Checks if the card can be applied on a given target.
+
+    Args:
+        target (Card): Target the cards should be applied on
+
+    Returns:
+        bool: Whether the card can be used on the given target
     """
     printError("Condition method of card [" + self.__class__ + "] needs to be implemented")
 
 
   def determineTarget(self, player):
-    """
-    ???
+    """ Selection of a target, the card should be applied on.
+
+    Args:
+        player (Player): Player which used the card
+
+    Returns:
+        Card: Targeted card
     """
     # TODO like most inputs, these also needs hardening
 

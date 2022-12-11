@@ -14,39 +14,47 @@ import re
 
 class Card:
   def __init__(self, game) -> None:
-    """
-    ???
-    """
     self.type = None
     self.game = game
     self.children = stack_module.Stack(self.game)
   
- 
+
 
   def printName(self, prefix="") -> None:
-    """
-    ???
+    """ Prints card name to the console.
+
+    Args:
+        prefix (str, optional): String to prefix name with. Defaults to "".
     """
     print(prefix + self.getName())
    
+
   def print(self, prefix="") -> None:
-    """
-    ???
+    """ Print card name and it's attachments to the console.
+
+    Args:
+        prefix (str, optional):String to prefix name with. Defaults to "".
     """
     self.printName(prefix)
     for child in self.children.getCards():
       child.printName(" ")
 
+
   def getName(self) -> str:
-    """
-    ???
+    """ Splits type and returns it as card name.
     """
     return " ".join(re.split("(?=[A-Z])", self.type)).strip()
 
-  def getChildren(self):
-    return self.children
 
-  def hasChildOfType(self, type):
+  def hasChildOfType(self, type) -> bool:
+    """ Check if any attachment has the passed type.
+
+    Args:
+        type (Type): Type definition to check against
+
+    Returns:
+        bool: Whether card has child card of type 
+    """
     has_child = False
 
     for child in self.children.getCards():
@@ -55,6 +63,15 @@ class Card:
         break
     
     return has_child
+
+
+
+  # Getter/Setter
+
+  def getChildren(self):
+    return self.children
+
+  
   
 
 

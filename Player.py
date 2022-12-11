@@ -14,9 +14,6 @@ from Menu import printNestedMsg
 class Player:
   
   def __init__(self, game, username) -> None:
-    """
-    ???
-    """
     self.game = game
     self.name = str(username)
     self.hand = Stack(self.game)
@@ -24,8 +21,7 @@ class Player:
 
 
   def makeTurn(self) -> None:
-    """
-    ???
+    """ Execute a turn as the player
     """
     if(self.canMakeTurn):
       selected_card_index = None
@@ -59,22 +55,26 @@ class Player:
       self.hand.add(self.game.getNewCards().draw(hand_amount))
 
 
-
   def canMakeTurn(self) -> bool:
-    """
-    ???
+    """ Check whether the player can play any card in their hand.
+
+    Returns:
+        bool: True = Player can make a turn | False = No valid move
     """
     return True
 
+
   def printPigs(self) -> None:
-    """
-    ???
+    """ Print pig cards and their attachments, of this player, to the console.
     """
     self.pigs.view()
 
+
   def addToHand(self, cards):
-    """
-    ???
+    """ Adds the passed cards to the players hand stack.
+
+    Args:
+        cards ([Card]): List of or single card
     """
     if type(cards) is not list:
       cards = [cards]
@@ -83,27 +83,25 @@ class Player:
       self.hand.add(card)
 
 
-  def getName(self) -> str:
-    """
-    ???
-    """
-    return self.name
-
-  def getPigs(self) -> list:
-    """
-    ???
-    """
-    return self.pigs
-  
-  def setPigs(self, pigs) -> None:
-    """
-    ???
-    """
-    self.pigs = pigs
-
   def resetPigs(self, amount):
-    """
-    ???
+    """ Sets the players pigs to a given number of new pig cards.
+
+    Args:
+        amount (int): Number of pig cards to create
     """
     self.pigs.clear()
     self.pigs.addNewCard("PigCard", amount)
+
+
+  # Getter/Setter
+
+  def getName(self) -> str:
+    return self.name
+
+  def getPigs(self) -> list:
+    return self.pigs
+  
+  def setPigs(self, pigs) -> None:
+    self.pigs = pigs
+
+
