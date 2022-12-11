@@ -1,7 +1,6 @@
 from card.ActionCard import ActionCard
 from card.PigCard import PigCard
 from card.BarnCard import BarnCard
-from card.FarmerIsMadCard import FarmerIsMadCard
 
 class FarmerIsMadCard(ActionCard):
   
