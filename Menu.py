@@ -6,7 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Schliewe Lisa-Marie"
 __email__      = "schlilis@students.zhaw.ch"
 __status__     = "Waiting for review"
-__description__= "File containing the printed menu"
+__description__= "File containing the printed menu."
 
 import os
 
