@@ -26,6 +26,7 @@ class Player:
     if(self.canMakeTurn):
       selected_card_index = None
       selected_card = None
+      exec_selected = True
       can_use_card = False
       while(not can_use_card):
         # Select card to play
@@ -34,15 +35,26 @@ class Player:
           [card.getName() for card in self.hand.getCards()]],
           is_select=True
         )
-        selected_card = self.hand.getCards()[selected_card_index]
 
-        # Select target to apply card to
-        effect_target = selected_card.determineTarget(self)
-        if(selected_card.condition(effect_target)):
+        # Check if card should be executed
+        exec_selected = self.shouldExecSelected()
+        
+        if(exec_selected):
+          selected_card = self.hand.getCards()[selected_card_index]
+
+          # Select target to apply card to
+          effect_target = selected_card.determineTarget(self)
+          if(selected_card.condition(effect_target)):
+            can_use_card = True
+        else:
           can_use_card = True
-      
-      # Apply card effect
-      end_target = selected_card.action(effect_target)
+
+      if(exec_selected):
+        # Apply card effect
+        end_target = selected_card.action(effect_target)
+      else:
+        # Just select played cards pile as end target, without executing the card action
+        end_target = self.game.getPlayedCards()
 
       # Add played card to target stack
       end_target.add(self.hand.drawOne(selected_card_index))
@@ -92,6 +104,12 @@ class Player:
     self.pigs.clear()
     self.pigs.addNewCard("PigCard", amount)
 
+  def shouldExecSelected(self):
+    exec_card = printNestedMsg([
+          "\nWould you like to execute the card, or just exchange it for a new one",
+          ["Execute it", "Toss it"]
+        ], True)
+    return True if exec_card == 0 else False
 
   # Getter/Setter
 
