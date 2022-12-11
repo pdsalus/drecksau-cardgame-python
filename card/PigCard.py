@@ -6,7 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Sigrist Loris"
 __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
-__description__= "This file contains the 'PigCard' class. All players recive at the beginning of the game Pigs."
+__description__= "This file contains the 'LightningCard' class. This class is build on top of the 'Card' class."
 
 from card.Card import Card
 
