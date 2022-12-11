@@ -38,6 +38,6 @@ class LightningCard(ActionCard):
     if(type(target) == PigCard and target.hasChildOfType(BarnCard) and not target.hasChildOfType(LightningRodCard)):
       return True
     else:
-      printWarning("Lightning card can only be applied to an barn, with out a LightingRod.")
+      printWarning("LightningCard can only be applied to a barn without a LightingRod.")
     return False
 
