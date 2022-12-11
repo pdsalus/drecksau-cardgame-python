@@ -65,7 +65,9 @@ class ActionCard(Card):
         "Select a player, you would like to apply this card to",
         [player_item.getName() for player_item in self.game.getPlayers() if player != player_item]
       ], True)
-      selected_player = self.game.getPlayers()[selected_player_index]
+      selected_player = self.game.getPlayers()[selected_player_index] 
+      # Make sure the player at selected index is not the executing player
+      selected_player = self.game.getPlayers()[selected_player_index+1] if player == selected_player else selected_player 
     
     # Select pig to apply card on
     selected_pig_index = printNestedMsg([
