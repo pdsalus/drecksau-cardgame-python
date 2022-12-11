@@ -19,10 +19,14 @@ class FarmerCleansCard(ActionCard):
     self.type = "FarmerCleansCard"
 
   def action(self, target) -> None:
+    """ Description in the ActionCard class
+    """
     target.setDirty(False)
     return self.game.getPlayedCards()
 
   def condition(self, target) -> bool:
+    """ Description in the ActionCard class
+    """
     if(type(target) == PigCard and target.isDirty() and not target.hasChildOfType(FarmerIsMadCard)):
       return True
     else:
