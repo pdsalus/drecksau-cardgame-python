@@ -18,9 +18,13 @@ class LightningRodCard(ActionCard):
     self.type = "LightningRodCard"
 
   def action(self, target):
+    """ Description in the ActionCard class
+    """
     return target.getChildren()
 
   def condition(self, target) -> bool:
+    """ Description in the ActionCard class
+    """
     if(type(target) == PigCard and target.hasChildOfType(BarnCard) and not target.hasChildOfType(LightningRodCard)):
       return True
     return False
