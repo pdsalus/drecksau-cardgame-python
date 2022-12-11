@@ -1,4 +1,6 @@
 from card.ActionCard import ActionCard
+from card.BarnCard import BarnCard
+
 
 """
 Additional Card to game
