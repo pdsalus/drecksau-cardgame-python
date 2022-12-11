@@ -78,26 +78,3 @@ def printError(msg:str) -> None:
   """
   print("\033[0;31m\nERROR: "+msg+"\n\033[0;0m")
 
-
-import termios
-import sys, tty # Oh nooo more imports that are not from the main course. We have to atleast explain what thay do and why we used them. Can it work with out?
-
-def getch():
-    """
-    ???
-    """
-    fd = sys.stdin.fileno()
-    old_settings = termios.tcgetattr(fd)
-    try:
-        tty.setraw(fd)
-        ch = sys.stdin.read(1)
-    finally:
-        termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
-    return ch
-
-
-
-
-
-if __name__ == "__main__":
-  select("test titel", ["option1", "option2", "option3"])
