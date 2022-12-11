@@ -8,6 +8,8 @@ class RainCard(ActionCard):
     self.type = "RainCard"
 
   def action(self, target):
+    """ Description in the ActionCard class
+    """
     all_players = self.game.getPlayers()
     for player_index in all_players:
       all_pigs = player_index.getPigs().getCards()
@@ -17,6 +19,8 @@ class RainCard(ActionCard):
     return self.game.getPlayedCards()
 
   def condition(self, target) -> bool:
+    """ Description in the ActionCard class
+    """
     return True
 
   def determineTarget(self, player):
