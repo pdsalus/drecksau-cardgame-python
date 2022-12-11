@@ -16,6 +16,7 @@ from card.BarnCard import BarnCard
 from card.FarmerIsMadCard import FarmerIsMadCard
 from card.LightningRodCard import LightningRodCard
 
+
 class LightningCard(ActionCard):
 
   def __init__(self, game) -> None:
@@ -23,10 +24,8 @@ class LightningCard(ActionCard):
     self.type = "LightningCard"
     self.target_self = False
 
+    
   def action(self, target) -> None:
-    """ Description in the ActionCard class
-    """
-
     self.game.getPlayedCards().add(target.getChildren().drawOneOfType(BarnCard))
     
     if(target.hasChildOfType(FarmerIsMadCard)):
@@ -34,9 +33,8 @@ class LightningCard(ActionCard):
     
     return self.game.getPlayedCards()
 
+  
   def condition(self, target) -> bool:
-    """ Description in the ActionCard class
-    """
     if(type(target) == PigCard and target.hasChildOfType(BarnCard) and not target.hasChildOfType(LightningRodCard)):
       return True
     else:
