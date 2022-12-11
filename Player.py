@@ -85,7 +85,7 @@ class Player:
       card_targets = card.getTargetList(self)
 
       for potential_target in card_targets:
-        if card.condition(potential_target):
+        if card.condition(potential_target, print_error=False):
           can_make_turn = True
           break
 
