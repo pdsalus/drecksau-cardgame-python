@@ -1,5 +1,5 @@
 from card.ActionCard import ActionCard
-from card.PigCard import PigCard
+from card.BarnCard import BarnCard
 
 class RainCard(ActionCard):
   
@@ -8,6 +8,8 @@ class RainCard(ActionCard):
     self.type = "RainCard"
 
   def action(self, target):
+    """ Description in the ActionCard class
+    """
     all_players = self.game.getPlayers()
     for player_index in all_players:
       all_pigs = player_index.getPigs().getCards()
@@ -17,8 +19,12 @@ class RainCard(ActionCard):
     return self.game.getPlayedCards()
 
   def condition(self, target) -> bool:
+    """ Description in the ActionCard class
+    """
     return True
 
   def determineTarget(self, player):
+    """ Overrides the determineTarget funktion in the ActionCard class to target all pigs
+    """
     return None
 

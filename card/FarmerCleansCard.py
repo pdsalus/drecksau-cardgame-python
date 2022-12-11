@@ -10,6 +10,7 @@ __status__     = "Waiting for review"
 from card.ActionCard import ActionCard
 from Menu import printWarning
 from card.PigCard import PigCard
+from card.FarmerIsMadCard import FarmerIsMadCard
 
 class FarmerCleansCard(ActionCard):
 
@@ -18,10 +19,14 @@ class FarmerCleansCard(ActionCard):
     self.type = "FarmerCleansCard"
 
   def action(self, target) -> None:
+    """ Description in the ActionCard class
+    """
     target.setDirty(False)
     return self.game.getPlayedCards()
 
   def condition(self, target) -> bool:
+    """ Description in the ActionCard class
+    """
     if(type(target) == PigCard and target.isDirty() and not target.hasChildOfType(FarmerIsMadCard)):
       return True
     else:

@@ -12,6 +12,11 @@ from Menu import printWarning
 from card.PigCard import PigCard
 from card.MudCard import MudCard
 from card.BarnCard import BarnCard
+from card.RainCard import RainCard
+from card.LightningCard import LightningCard
+from card.LightningRodCard import LightningRodCard
+from card.FarmerCleansCard import FarmerCleansCard
+from card.FarmerIsMadCard import FarmerIsMadCard
 
 
 class Stack:

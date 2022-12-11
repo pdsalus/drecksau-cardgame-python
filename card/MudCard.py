@@ -18,10 +18,14 @@ class MudCard(ActionCard):
     self.type = "MudCard"
 
   def action(self, target) -> None:
+    """ Description in the ActionCard class
+    """
     target.setDirty(True)
     return self.game.getPlayedCards()
 
   def condition(self, target) -> bool:
+    """ Description in the ActionCard class
+    """
     if(type(target) == PigCard and not target.isDirty()):
       return True
     else:
