@@ -98,7 +98,7 @@ Eine Textversion des Kartenspiels "Drecksau" mit Python. <br>
   - nur gewollte, auf das Minimum reduzierte, Seiteneffekte enthalten
   - maximal 4 Argumente enthalten
 </br>
-
+</br>
 
 ## **Verantwortlichkeiten, Kommunikationsmedium & Termine**:
 Wir haben die **Aufgaben** wie folgt verteilt: <br>
@@ -231,7 +231,12 @@ Stack:
 
 # Anmerkung zur Benutzung / Bewertung 
 <br>
-- Für das Programm ist mindestens die Pythonversion 3.9 nötig 
+
+> **Für das Programm ist mindestens die Pythonversion 3.9 nötig**
+<br>
+- **Zusatzkarte:** <br>
+Um die Anforderungen nach der Implementation einer zusätzlichen Spielkarte zu erfüllen, haben wir uns, als Zusatzkarte die "Mudstorm-Card hinzugefügt. Durch die "Mudstorm-Card" haben alle Schweine, die keinen Stall haben, eine 50:50 Chance dreckig zu werden. 
+Diese Karte kann zu jedem Zeitpunkt gespielt werden.  
 
 
 
