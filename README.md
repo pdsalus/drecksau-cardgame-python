@@ -223,10 +223,9 @@ Stack:
 <br>
 - shuffle 
 
-## Rückblick:
-<br>
-
-## Ausblick: Mögliche Erweiterungen / Verbesserungen
+## Rückblick / Ausblick: Mögliche Erweiterungen / Verbesserungen
+- Rückblickend... <br>
+...lässt sich sagen, dass wir, wie wahrscheinlich jedes Team, bei jedem Projekt, gerade gegen den Schluss etwas mehr Zeit hätten gebrauchen können. 
 <br>
 
 # Anmerkung zur Benutzung / Bewertung 
@@ -235,12 +234,9 @@ Stack:
 > **Für das Programm ist mindestens die Pythonversion 3.9 nötig**
 <br>
 - **Zusatzkarte:** <br>
-Um die Anforderungen nach der Implementation einer zusätzlichen Spielkarte zu erfüllen, haben wir uns, als Zusatzkarte die "Mudstorm-Card hinzugefügt. Durch die "Mudstorm-Card" haben alle Schweine, die keinen Stall haben, eine 50:50 Chance dreckig zu werden. 
-Diese Karte kann zu jedem Zeitpunkt gespielt werden.  
-
-
-
-
-
-
+Um die Anforderungen nach der Implementation einer zusätzlichen Spielkarte zu erfüllen, haben wir, als Zusatzkarte, die "Mudstorm-Card hinzugefügt. <br>
+Durch die "Mudstorm-Card" haben alle Schweine, die keinen Stall haben, eine 50:50 Chance dreckig zu werden. Diese Karte kann zu jedem Zeitpunkt gespielt werden. <br>
+Die Nutzung dieser Karte hat zur Folge, dass bei mehreren Spielern gleichzeitig alle Schweine dreckig werden
+und somit mehrere Spieler gleichzeitig gewinnen können. <br>
+Dies haben wir bei den Gewinnkonditionen dementsprechend angepasst. 
 
