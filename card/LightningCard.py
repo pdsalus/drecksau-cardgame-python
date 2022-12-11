@@ -28,7 +28,7 @@ class LightningCard(ActionCard):
     for Child_of_target in target.getChildren():
       if type(Child_of_target) == FarmerIsMadCard:
         #target.getChildren().remove('FarmerIsMadCard')
-        self.game.getPlayedCards().add(pig_card.getChildren().drawOneOfType(BarnCard))
+        self.game.getPlayedCards().add(pig_card.getChildren().drawOneOfType(FarmerIsMadCard))
     return self.game.getPlayedCards()
 
   def condition(self, target) -> bool:
