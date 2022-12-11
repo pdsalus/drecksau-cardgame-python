@@ -29,7 +29,7 @@ class BarnCard(ActionCard):
     if(type(target) == PigCard and not target.hasChildOfType(BarnCard)):
       return True
     else:
-      printWarning("Barn Card can only be applied on pigs, that don't already have an Barn.")
+      printWarning("BarnCard can only be applied on pigs, that don't already have a barn.")
     return False
 
 
