@@ -11,7 +11,7 @@ __description__= "File containing the 'ActionCard' class. This class is build up
 
 from card.Card import Card
 from Menu import printNestedMsg, printError
-from abc import abstractmethod #wir dürfen dieses Modul verwenden
+from abc import abstractmethod
 
 
 class ActionCard(Card):
