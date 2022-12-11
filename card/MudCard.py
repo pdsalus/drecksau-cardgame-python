@@ -6,6 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Sigrist Loris"
 __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
+__description__= "This file contains the 'MudCard' class. This class is build on top of the 'ActionCard' class."
 
 from card.ActionCard import ActionCard
 from Menu import printWarning
@@ -18,14 +19,10 @@ class MudCard(ActionCard):
     self.type = "MudCard"
 
   def action(self, target) -> None:
-    """ Description in the ActionCard class
-    """
     target.setDirty(True)
     return self.game.getPlayedCards()
 
   def condition(self, target) -> bool:
-    """ Description in the ActionCard class
-    """
     if(type(target) == PigCard and not target.isDirty()):
       return True
     else:
