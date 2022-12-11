@@ -10,7 +10,6 @@ __status__     = "Waiting for review"
 from card.ActionCard import ActionCard
 from card.PigCard import PigCard
 from card.BarnCard import BarnCard
-from card.LightningRodCard import LightningRodCard
 
 class LightningRodCard(ActionCard):
   
