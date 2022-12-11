@@ -6,6 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Schliewe Lisa-Marie"
 __email__      = "schlilis@students.zhaw.ch"
 __status__     = "Waiting for review"
+__description__= "Main file to run the game."
 
 from Game import Game
 
