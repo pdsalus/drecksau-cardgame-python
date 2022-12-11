@@ -25,7 +25,7 @@ class Player:
   def makeTurn(self) -> None:
     """ Execute a turn as the player
     """
-    if(self.canMakeTurn):
+    if(self.canMakeTurn()):
       selected_card_index = None
       selected_card = None
       exec_selected = True
@@ -82,7 +82,7 @@ class Player:
     """
     can_make_turn = False
     for card in self.hand.getCards():
-      card_targets = card.getTargetList()
+      card_targets = card.getTargetList(self)
 
       for potential_target in card_targets:
         if card.condition(potential_target):
