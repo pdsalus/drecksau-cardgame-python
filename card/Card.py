@@ -70,6 +70,11 @@ class Card:
   # Getter/Setter
 
   def getChildren(self):
+    """ Funktion to return the 'children' (subcards) of a card.
+
+    Returns:
+        All the 'children' (subcards) of the current card.
+    """
     return self.children
 
   

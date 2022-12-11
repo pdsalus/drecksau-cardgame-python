@@ -32,7 +32,7 @@ class FarmerCleansCard(ActionCard):
     if(type(target) == PigCard and target.isDirty() and not target.hasChildOfType(FarmerIsMadCard)):
       return True
     else:
-      printWarning("Mud Card can only be applied to dirty pigs, not in a barn with Farmer is Mad Card")
+      printWarning("Mud Card can only be applied to dirty pigs, that are not barn with the FarmerisMad card on top.")
     return False
     
 

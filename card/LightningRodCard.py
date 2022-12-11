@@ -12,6 +12,7 @@ __description__= "This file contains the 'LightningRodCard' class. This class is
 from card.ActionCard import ActionCard
 from card.PigCard import PigCard
 from card.BarnCard import BarnCard
+from Menu import printWarning
 
 
 class LightningRodCard(ActionCard):
@@ -28,6 +29,8 @@ class LightningRodCard(ActionCard):
   def condition(self, target) -> bool:
     if(type(target) == PigCard and target.hasChildOfType(BarnCard) and not target.hasChildOfType(LightningRodCard)):
       return True
+    else:
+      printWarning("LightningRod card can only be applied to pigs, that are in a barn and the barn does not have a LightningRod already.")
     return False
 
 

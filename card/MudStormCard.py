@@ -26,10 +26,15 @@ class MudStormCard(ActionCard):
 
     
   def action(self, target):
+    #Select all players
     all_players = self.game.getPlayers()
+    #Iterate through all the players
     for player_index in all_players:
+      #Select all pig of the player
       all_pigs = player_index.getPigs().getCards()
+      #Iterate through all the pigs
       for one_pig in all_pigs:
+        #Check if the pigs are in a barn
         if not one_pig.hasChildOfType(BarnCard):
           if random.randint(0, 1)==1:
             one_pig.setDirty(True)
