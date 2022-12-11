@@ -101,12 +101,6 @@ class Player:
     return can_make_turn
 
 
-  def printPigs(self) -> None:
-    """ Print pig cards and their attachments, of this player, to the console.
-    """
-    self.pigs.view()
-
-
   def addToHand(self, cards):
     """ Adds the passed cards to the players hand stack.
 

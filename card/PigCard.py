@@ -20,11 +20,6 @@ class PigCard(Card):
     self.dirty = False
 
 
-  def print(self) -> None:
-    """ Prints the dirty status indication, next to the pig.
-    """
-    super().print("dirty " if self.dirty else "clean ")
-
   def getInfo(self, namePrefix="") -> list:
     return super().getInfo(namePrefix + ("dirty " if self.dirty else "clean "))
 
