@@ -10,7 +10,7 @@ __description__= "Main file containing the Player class and it's functions."
 
 
 from card.Stack import Stack
-from Menu import printNestedMsg
+from Menu import printNestedMsg, printWarning
 
 
 class Player:
@@ -69,6 +69,8 @@ class Player:
       self.hand.add(self.game.drawNewCards(1))
     
     else:
+      printWarning("With your current hand, there are no possible moves. Therefore it will be placed on the used card pile and you will get new cards.")
+      input("Press enter to continue.")
       hand_amount = self.hand.length()
       self.game.getPlayedCards().add(self.hand.draw(hand_amount))
       self.hand.add(self.game.drawNewCards(hand_amount))
