@@ -240,7 +240,8 @@ class Game:
 
 
   def printRuleset(self) -> None:
-    ruleset = '''Every player receives pig-cards and game cards.
+    ruleset = '''
+    Every player receives pig-cards and game cards.
     The aim of the game is to get all your pig-cards dirty.
     With every card you have 2 options: 
     Either play the card or discard it without using it (this will count as a turn). 
