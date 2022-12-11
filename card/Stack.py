@@ -8,6 +8,7 @@ __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
 __description__= "This file contains the 'Stack' class. All drawn and diescard cards end up in an stack."
 
+
 import random
 from Menu import printWarning
 from card.PigCard import PigCard
@@ -85,6 +86,7 @@ class Stack:
 
     return [self.drawOne(first_of_type)] if first_of_type != None else []
 
+  
   def view(self) -> None:
     """ Print all cards and their attachments
     """
@@ -144,6 +146,7 @@ class Stack:
     
   def getCards(self) -> list:
     return self.cards
+  
   
   def setCards(self, cards) -> None:
     self.cards = cards
