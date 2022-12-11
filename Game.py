@@ -18,7 +18,6 @@ class Game:
 
   def __init__(self) -> None:
     self.running = False
-    self.handCardAmount = 3
     self.deck = {
       "MudCard": 21,
       "RainCard": 4,
@@ -37,6 +36,7 @@ class Game:
     """ Reset game objects to initial state.
     """
     self.setupPlayers()
+    self.setupGameMode()
     self.setupBoardCards()
 
     self.running = True
@@ -77,6 +77,25 @@ class Game:
     
     self.setStartingPlayer()
     self.distributePigs()
+
+
+  def setupGameMode(self) -> None:
+    """Lets users select a game mode to play
+    """
+    self.game_mode = printNestedMsg([
+      "Which game mode would you like to play?",
+      ["Normal", "Quick", "With additional cards", "Quick + Additional cards"]
+    ], True)
+
+    # Change held card amount to 4 in case of quick play game mode
+    if(self.game_mode in [1,3]):
+      self.handCardAmount = 4
+    else:
+      self.handCardAmount = 3
+
+    # Add additional card type to deck
+    if(self.game_mode in [2,3]):
+      self.deck["MudStormCard"] = 2
 
 
   def addPlayer(self) -> bool:
@@ -182,19 +201,19 @@ class Game:
 
   def printRuleset(self) -> None:
     ruleset = '''Every player receives pig-cards and game cards.
-          The aim of the game is to get all your pig-cards dirty.
-          With every card you have 2 options: 
-          Either play the card or discard it without using it (this will count as a turn). 
-          Card explanation: 
-          pig-cards: have two sides, a clean one and a dirty one.
-          mud-cards: turn your clean pigs dirty
-          rain-cards: all pigs that are not in barn will become clean again. 
-          barn-cards: can be applied to your own pigs, to save them from rain.
-          lightning-cards: burn away the barn of your opponents.
-          lightning-rod-cards: protect your barn from lightning.
-          farmer-cleans-cards: the farmer will clean one pig of your chosen opponent.
-          farmer-is-mad-card: protects your pig in the barn from being cleaned by the farmer. 
-          '''
+    The aim of the game is to get all your pig-cards dirty.
+    With every card you have 2 options: 
+    Either play the card or discard it without using it (this will count as a turn). 
+    Card explanation: 
+    pig-cards: have two sides, a clean one and a dirty one.
+    mud-cards: turn your clean pigs dirty
+    rain-cards: all pigs that are not in barn will become clean again. 
+    barn-cards: can be applied to your own pigs, to save them from rain.
+    lightning-cards: burn away the barn of your opponents.
+    lightning-rod-cards: protect your barn from lightning.
+    farmer-cleans-cards: the farmer will clean one pig of your chosen opponent.
+    farmer-is-mad-card: protects your pig in the barn from being cleaned by the farmer. 
+    '''
     print(ruleset)
   
 
