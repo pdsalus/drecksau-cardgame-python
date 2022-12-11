@@ -210,7 +210,7 @@ class Game:
       if self.isWinner(player):
         winner.append(player)
 
-    if len(winner > 1):
+    if len(winner) > 1:
       print("It's a draw between:")
       for player in winner:
         print(player.getName())
