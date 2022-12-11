@@ -157,13 +157,27 @@ class Game:
     self.players[self.current_player].makeTurn()
 
     # Check if they won
-    if self.isWinner():
-      #TODO Replay functionality
-      self.running = False
+    if self.hasWinner():
+      self.printGameEndMessage()
     
     # Else switch current player to next
     else:
       self.current_player = self.current_player+1 if self.current_player+1<len(self.players) else 0
+
+
+  def hasWinner(self):
+    """ Checks if any of the players has won.
+    Mainly necessary due to MudStorm 
+
+    Returns:
+        bool: True = Has a player that meets winning condition | False = Doesn't have a player that meets winning condition 
+    """
+    has_winner = False
+    for player in self.players:
+      if self.isWinner(player):
+        has_winner = True
+        break
+    return has_winner
 
 
   def isWinner(self, player=None) -> bool:
@@ -186,6 +200,32 @@ class Game:
         break
 
     return all_dirty
+
+
+  def printGameEndMessage(self):
+    """Prints who has won and asks for an other go.
+    """
+    winner = []
+    for player in self.players:
+      if self.isWinner(player):
+        winner.append(player)
+
+    if len(winner > 1):
+      print("It's a draw between:")
+      for player in winner:
+        print(player.getName())
+    else:
+      print("\n\nCongrats", winner[0].getName(), "you won!🎉\n\n")
+
+    again = printNestedMsg([
+      "Would you like to play again?",
+      ["No", "Yes"]
+    ], True)
+
+    if again == 1:
+      self.reset()
+    else:
+      self.running = False
 
 
   def printBoard(self) -> None:
