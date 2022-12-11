@@ -35,7 +35,7 @@ class RainCard(ActionCard):
     return self.game.getPlayedCards()
 
   
-  def condition(self, target) -> bool:
+  def condition(self, target, print_error=True) -> bool:
     return True
 
   

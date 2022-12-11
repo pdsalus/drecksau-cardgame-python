@@ -26,10 +26,10 @@ class MudCard(ActionCard):
     return self.game.getPlayedCards()
 
   
-  def condition(self, target) -> bool:
+  def condition(self, target, print_error=True) -> bool:
     if(type(target) == PigCard and not target.isDirty()):
       return True
-    else:
+    elif(print_error):
       printWarning("Mud card can only be applied to clean pigs.")
     return False
     
