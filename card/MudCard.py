@@ -30,7 +30,7 @@ class MudCard(ActionCard):
     if(type(target) == PigCard and not target.isDirty()):
       return True
     else:
-      printWarning("Mud Card can only be applied to clean pigs.")
+      printWarning("Mud card can only be applied to clean pigs.")
     return False
     
 
