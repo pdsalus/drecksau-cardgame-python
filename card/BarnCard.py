@@ -25,10 +25,10 @@ class BarnCard(ActionCard):
     return target.getChildren()
 
   
-  def condition(self, target) -> bool:
+  def condition(self, target, print_error=True) -> bool:
     if(type(target) == PigCard and not target.hasChildOfType(BarnCard)):
       return True
-    else:
+    elif(print_error):
       printWarning("BarnCard can only be applied on pigs, that don't already have a barn.")
     return False
 

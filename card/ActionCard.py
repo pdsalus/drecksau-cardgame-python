@@ -35,7 +35,7 @@ class ActionCard(Card):
   
   
   @abstractmethod
-  def condition(self, target) -> bool:
+  def condition(self, target, print_error=True) -> bool:
     """ Checks if the card can be applied on a given target.
 
     Args:
