@@ -9,6 +9,7 @@ __status__     = "Waiting for review"
 
 from card.ActionCard import ActionCard
 from Menu import printWarning
+from card.PigCard import PigCard
 
 class LightningCard(ActionCard):
 
