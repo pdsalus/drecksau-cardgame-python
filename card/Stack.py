@@ -63,7 +63,7 @@ class Stack:
         pos (int): Position in stack
 
     Returns:
-        Card: _description_
+        Card: Card at position 
     """
     drawn = self.cards[pos]
     self.cards = self.cards[:pos] + self.cards[min(len(self.cards), pos+1):] 
