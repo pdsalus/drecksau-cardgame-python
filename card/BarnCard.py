@@ -11,6 +11,7 @@ __description__= "This file contains the 'BarnCard' class. This class is build o
 
 from card.ActionCard import ActionCard
 from card.PigCard import PigCard
+from Menu import printWarning
 
 
 class BarnCard(ActionCard):
@@ -27,6 +28,8 @@ class BarnCard(ActionCard):
   def condition(self, target) -> bool:
     if(type(target) == PigCard and not target.hasChildOfType(BarnCard)):
       return True
+    else:
+      printWarning("Barn Card can only be applied on pigs, that don't already have an Barn.")
     return False
 
 
