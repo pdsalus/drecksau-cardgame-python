@@ -27,7 +27,6 @@
 
 <br>
 <br>
-<br>
 
 # ***Spielablauf  & Spielbeschrieb*** <br>
 <br>
@@ -72,7 +71,6 @@ kann an Stall in dem eine Drecksau ist, angelegt werden und blockt die Bauer-sch
 Dies gilt als Zug - d.h. Dann ist der nächste Spieler dran. 
 - Gewinner ist: wer zuerst alle Sauberschweine zu Dreckssäuen gemacht hat. 
 
-<br>
 <br>
 <br>
 
@@ -124,7 +122,6 @@ In einem nächsten Schritt haben wir noch folgende *Aufgaben* verteilt:
   - Lisa: Dokumentation 
   - Piotr: Testen
 
-<br> 
 <br>
 <br>
 
@@ -219,8 +216,6 @@ Stack:
 - [x] Blitzdrecksau implementieren
 - [ ] Tests 
 
-
-
 <br>
 
 ## Zusätzliche Überlegungen, Absprachen/Problematiken: 
@@ -258,7 +253,6 @@ Stack:
 - **Mögliche Verbesserungen:** <br>
      sehen wir vorallem in der Darstellung des 'Spielbrettes'. <br>
      Dies übersichtlich und funktional zu gestalten, war, durch die Einschränkungen der Module etwas schwierig.
-<br>
 <br>
 <br>
 
