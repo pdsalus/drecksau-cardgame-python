@@ -232,7 +232,8 @@ Stack:
 - Rückblickend... <br>
 ...lässt sich sagen, dass wir, wie wahrscheinlich jedes Team, bei jedem Projekt, gerade gegen den Schluss etwas mehr Zeit hätten gebrauchen können. 
 
-- Mögliche Verbesserungen sehen wir vorallem in der Darstellung des 'Spielbrettes'. Dies übersichtlich und funktional zu gestalten, war, durch die Einschränkungen der Module etwas schwierig.
+- Mögliche Verbesserungen: <br>
+     sehen wir vorallem in der Darstellung des 'Spielbrettes'. Dies übersichtlich und funktional zu gestalten, war, durch die Einschränkungen der Module etwas schwierig.
 <br>
 <br>
 
