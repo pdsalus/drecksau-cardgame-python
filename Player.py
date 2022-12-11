@@ -59,12 +59,12 @@ class Player:
       # Add played card to target stack
       end_target.add(self.hand.drawOne(selected_card_index))
       # Draw new card 
-      self.hand.add(self.game.getNewCards().draw())
+      self.hand.add(self.game.drawNewCards(1))
     
     else:
       hand_amount = self.hand.length()
       self.game.getPlayedCards().add(self.hand.draw(hand_amount))
-      self.hand.add(self.game.getNewCards().draw(hand_amount))
+      self.hand.add(self.game.drawNewCards(hand_amount))
 
 
   def canMakeTurn(self) -> bool:
