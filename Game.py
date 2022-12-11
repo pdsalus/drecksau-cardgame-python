@@ -8,9 +8,11 @@ __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
 __description__= "File containing the main game logic."
 
+
 from card.Stack import Stack
 from Player import Player
 from Menu import printError, printWarning, clear_console, printNestedMsg
+
 
 class Game:
 
@@ -224,11 +226,14 @@ class Game:
   def isRunning(self) -> bool:
     return self.running
     
+    
   def getPlayers(self) -> list:
     return self.players
 
+  
   def getNewCards(self) -> Stack:
     return self.new_cards
 
+  
   def getPlayedCards(self) -> Stack:
     return self.played_cards
