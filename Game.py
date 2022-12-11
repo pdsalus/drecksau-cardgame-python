@@ -107,7 +107,7 @@ class Game:
     """ Ask user which player should start.
     """
     self.current_player = printNestedMsg([
-      "Select the starting player",
+      "Who is the smallest pig? (Select the starting player)",
       [player.getName() for player in self.players]
     ], True)
     clear_console()
