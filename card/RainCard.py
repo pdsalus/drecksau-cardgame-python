@@ -1,4 +1,5 @@
 from card.ActionCard import ActionCard
+from card.BarnCard import BarnCard
 
 class RainCard(ActionCard):
   
