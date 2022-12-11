@@ -181,7 +181,21 @@ class Game:
 
 
   def printRuleset(self) -> None:
-    pass
+    ruleset = '''Every player receives pig-cards and game cards.
+          The aim of the game is to get all your pig-cards dirty.
+          With every card you have 2 options: 
+          Either play the card or discard it without using it (this will count as a turn). 
+          Card explanation: 
+          pig-cards: have two sides, a clean one and a dirty one.
+          mud-cards: turn your clean pigs dirty
+          rain-cards: all pigs that are not in barn will become clean again. 
+          barn-cards: can be applied to your own pigs, to save them from rain.
+          lightning-cards: burn away the barn of your opponents.
+          lightning-rod-cards: protect your barn from lightning.
+          farmer-cleans-cards: the farmer will clean one pig of your chosen opponent.
+          farmer-is-mad-card: protects your pig in the barn from being cleaned by the farmer. 
+          '''
+    print(ruleset)
   
 
   def addPlayedCards(self, cards) -> None:
