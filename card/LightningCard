@@ -23,21 +23,17 @@ class LightningCard(ActionCard):
     """
     ???
     """
-    target.remove(True)  #muss noach implementiert werden im BarnCard
+    target.getChildren().remove('LightningCard')
+    #leg eine karte barn zu abwirf stack
     return self.game.getPlayedCards()
 
   def condition(self, target) -> bool:
     """
     ???
     """
-    #blitzkarte kann auf stall mit blitzableiter angewendet werden
-    if(target != None):
-      if(target.type == "BarnCard" and not target.LightningRod()):
-        return True
-      else:
-        printWarning("Lightning Card can only be applied to an existing Barn")
+    if(type(target) == PigCard and not target.hasChildOfType(LightningRod)):
+      return True
+    else:
+      printWarning("Lightning Card can only be applied to an Barn, with out a LightingRod")
     return False
-    
-  #def determineTarget(self):
-
 
