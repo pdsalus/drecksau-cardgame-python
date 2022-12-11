@@ -14,6 +14,8 @@ class MudStormCard(ActionCard):
     self.type = "MudStormCard"
 
   def action(self, target):
+    """ Description in the ActionCard class
+    """
     all_players = self.game.getPlayers()
     for player_index in all_players:
       all_pigs = player_index.getPigs().getCards()
@@ -24,7 +26,11 @@ class MudStormCard(ActionCard):
     return self.game.getPlayedCards()
 
   def condition(self, target) -> bool:
+    """ Description in the ActionCard class
+    """
     return True
 
   def determineTarget(self, player):
+    """ Change of the determineTarget funktion to target all pigs
+    """
     return None
