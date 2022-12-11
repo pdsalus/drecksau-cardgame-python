@@ -56,8 +56,7 @@ class ActionCard(Card):
     Returns:
         Card: Targeted card
     """
-    # TODO like most inputs, these also needs hardening
-
+    
     # Select player to apply card on
     if(self.target_self):
       selected_player = player
