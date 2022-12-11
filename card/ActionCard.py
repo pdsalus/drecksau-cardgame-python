@@ -58,6 +58,8 @@ class ActionCard(Card):
     # Select player to apply card on
     if(self.target_self):
       selected_player = player
+    elif(len(self.game.getPlayers()) == 2):
+      selected_player = [p for p in self.game.getPlayers() if player != p][0]
     else:
       selected_player_index = printNestedMsg([
         "Select a player, you would like to apply this card to",
