@@ -69,11 +69,18 @@ class Player:
       self.hand.add(self.game.drawNewCards(1))
     
     else:
-      printWarning("With your current hand, there are no possible moves. Therefore it will be placed on the used card pile and you will get new cards.")
-      input("Press enter to continue.")
-      hand_amount = self.hand.length()
-      self.game.getPlayedCards().add(self.hand.draw(hand_amount))
-      self.hand.add(self.game.drawNewCards(hand_amount))
+      printWarning("With your current hand, there are no possible moves.")
+      action_index = printNestedMsg([
+        "Please select how you would like to proceed:",
+        ["Toss card ["+str(i)+": "+card.getName()+"] from your hand" for i, card in enumerate(self.hand.getCards())]+["Exchange all cards for new ones"]
+      ], True)
+      if(action_index < self.hand.length()):
+        self.game.getPlayedCards().add(self.hand.drawOne(action_index))
+        self.hand.add(self.game.drawNewCards(1))
+      else:
+        hand_amount = self.hand.length()
+        self.game.getPlayedCards().add(self.hand.draw(hand_amount))
+        self.hand.add(self.game.drawNewCards(hand_amount))
 
 
   def canMakeTurn(self) -> bool:
