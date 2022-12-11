@@ -6,6 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Sigrist Loris"
 __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
+__description__= "File containing the 'ActionCard' class. This class is build up on the 'card' class and all action cards are further subclasses of this class."
 
 from card.Card import Card
 from Menu import printNestedMsg, printError
