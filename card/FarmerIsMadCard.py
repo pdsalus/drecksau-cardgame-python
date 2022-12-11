@@ -12,6 +12,7 @@ __description__= "This file contains the 'FarmerIsMadCard' class. This class is 
 from card.ActionCard import ActionCard
 from card.PigCard import PigCard
 from card.BarnCard import BarnCard
+from Menu import printWarning
 
 
 class FarmerIsMadCard(ActionCard):
@@ -28,6 +29,8 @@ class FarmerIsMadCard(ActionCard):
   def condition(self, target) -> bool:
     if(type(target) == PigCard and target.hasChildOfType(BarnCard) and not target.hasChildOfType(FarmerIsMadCard)):
       return True
+    else:
+      printWarning("FarmerIsMad card can only be applied to pigs that are in a barn and don't have already a FarmerIsMad card on top.")
     return False
 
 
