@@ -46,7 +46,7 @@ class Card:
     return " ".join(re.split("(?=[A-Z])", self.type)).strip()
 
 
-  def hasChildOfType(self, type) -> bool:
+  def hasChildOfType(self, cardType) -> bool:
     """ Check if any attachment has the passed type.
 
     Args:
@@ -58,7 +58,7 @@ class Card:
     has_child = False
 
     for child in self.children.getCards():
-      if(type(child) == type):
+      if(type(child) == cardType):
         has_child = True
         break
     
