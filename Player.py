@@ -34,9 +34,14 @@ class Player:
         # Select card to play
         selected_card_index = printNestedMsg(
           ["\nHand cards \n---", 
-          [card.getName() for card in self.hand.getCards()]],
+          [card.getName() for card in self.hand.getCards()]+["PRINT RULESET"]],
           is_select=True
         )
+
+        # Check if player wants to print the ruleset
+        if(selected_card_index == self.hand.length()):
+          self.game.printRuleset()
+          continue
 
         # Check if card should be executed
         exec_selected = self.shouldExecSelected()

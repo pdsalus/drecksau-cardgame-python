@@ -18,7 +18,6 @@ class Game:
 
   def __init__(self) -> None:
     self.running = False
-    self.handCardAmount = 3
     self.deck = {
       "MudCard": 21,
       "RainCard": 4,
@@ -37,6 +36,7 @@ class Game:
     """ Reset game objects to initial state.
     """
     self.setupPlayers()
+    self.setupGameMode()
     self.setupBoardCards()
 
     self.running = True
@@ -77,6 +77,25 @@ class Game:
     
     self.setStartingPlayer()
     self.distributePigs()
+
+
+  def setupGameMode(self) -> None:
+    """Lets users select a game mode to play
+    """
+    self.game_mode = printNestedMsg([
+      "Which game mode would you like to play?",
+      ["Normal", "Quick", "With additional cards", "Quick + Additional cards"]
+    ], True)
+
+    # Change held card amount to 4 in case of quick play game mode
+    if(self.game_mode in [1,3]):
+      self.handCardAmount = 4
+    else:
+      self.handCardAmount = 3
+
+    # Add additional card type to deck
+    if(self.game_mode in [2,3]):
+      self.deck["MudStormCard"] = 2
 
 
   def addPlayer(self) -> bool:
@@ -138,13 +157,27 @@ class Game:
     self.players[self.current_player].makeTurn()
 
     # Check if they won
-    if self.isWinner():
-      #TODO Replay functionality
-      self.running = False
+    if self.hasWinner():
+      self.printGameEndMessage()
     
     # Else switch current player to next
     else:
       self.current_player = self.current_player+1 if self.current_player+1<len(self.players) else 0
+
+
+  def hasWinner(self):
+    """ Checks if any of the players has won.
+    Mainly necessary due to MudStorm 
+
+    Returns:
+        bool: True = Has a player that meets winning condition | False = Doesn't have a player that meets winning condition 
+    """
+    has_winner = False
+    for player in self.players:
+      if self.isWinner(player):
+        has_winner = True
+        break
+    return has_winner
 
 
   def isWinner(self, player=None) -> bool:
@@ -169,6 +202,32 @@ class Game:
     return all_dirty
 
 
+  def printGameEndMessage(self):
+    """Prints who has won and asks for an other go.
+    """
+    winner = []
+    for player in self.players:
+      if self.isWinner(player):
+        winner.append(player)
+
+    if len(winner > 1):
+      print("It's a draw between:")
+      for player in winner:
+        print(player.getName())
+    else:
+      print("\n\nCongrats", winner[0].getName(), "you won!🎉\n\n")
+
+    again = printNestedMsg([
+      "Would you like to play again?",
+      ["No", "Yes"]
+    ], True)
+
+    if again == 1:
+      self.reset()
+    else:
+      self.running = False
+
+
   def printBoard(self) -> None:
     """ Prints all pig cards and their attachments to the console.
     """
@@ -181,20 +240,21 @@ class Game:
 
 
   def printRuleset(self) -> None:
-    ruleset = '''Every player receives pig-cards and game cards.
-          The aim of the game is to get all your pig-cards dirty.
-          With every card you have 2 options: 
-          Either play the card or discard it without using it (this will count as a turn). 
-          Card explanation: 
-          pig-cards: have two sides, a clean one and a dirty one.
-          mud-cards: turn your clean pigs dirty
-          rain-cards: all pigs that are not in barn will become clean again. 
-          barn-cards: can be applied to your own pigs, to save them from rain.
-          lightning-cards: burn away the barn of your opponents.
-          lightning-rod-cards: protect your barn from lightning.
-          farmer-cleans-cards: the farmer will clean one pig of your chosen opponent.
-          farmer-is-mad-card: protects your pig in the barn from being cleaned by the farmer. 
-          '''
+    ruleset = '''
+    Every player receives pig-cards and game cards.
+    The aim of the game is to get all your pig-cards dirty.
+    With every card you have 2 options: 
+    Either play the card or discard it without using it (this will count as a turn). 
+    Card explanation: 
+    pig-cards: have two sides, a clean one and a dirty one.
+    mud-cards: turn your clean pigs dirty
+    rain-cards: all pigs that are not in barn will become clean again. 
+    barn-cards: can be applied to your own pigs, to save them from rain.
+    lightning-cards: burn away the barn of your opponents.
+    lightning-rod-cards: protect your barn from lightning.
+    farmer-cleans-cards: the farmer will clean one pig of your chosen opponent.
+    farmer-is-mad-card: protects your pig in the barn from being cleaned by the farmer. 
+    '''
     print(ruleset)
   
 

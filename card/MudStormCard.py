@@ -9,6 +9,7 @@ __status__     = "Waiting for review"
 __description__= "This file contains the 'MudStormCard' class. This class is build on top of the 'ActionCard' class."
 
 
+import random
 from card.ActionCard import ActionCard
 from card.BarnCard import BarnCard
 
