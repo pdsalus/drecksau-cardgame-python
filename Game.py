@@ -234,9 +234,11 @@ class Game:
     clear_console()
     print("Board cards", "\n---")
     for i, player in enumerate(self.players):
-      print()
-      print(i, player.getName())
-      player.printPigs()    
+      printNestedMsg([
+        "\n"+str(i)+" "+player.getName(),
+        player.getPigs().getInfo()
+      ])
+      
 
 
   def printRuleset(self) -> None:
