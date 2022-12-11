@@ -26,10 +26,10 @@ class LightningRodCard(ActionCard):
     return target.getChildren()
 
   
-  def condition(self, target) -> bool:
+  def condition(self, target, print_error=True) -> bool:
     if(type(target) == PigCard and target.hasChildOfType(BarnCard) and not target.hasChildOfType(LightningRodCard)):
       return True
-    else:
+    elif(print_error):
       printWarning("LightningRod card can only be applied to pigs, that are in a barn and the barn does not have a LightningRod already.")
     return False
 
