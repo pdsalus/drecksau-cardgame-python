@@ -21,7 +21,6 @@ class LightningCard(ActionCard):
 
   def __init__(self, game) -> None:
     super().__init__(game)
-    self.type = "LightningCard"
     self.target_self = False
 
     

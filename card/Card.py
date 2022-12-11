@@ -15,7 +15,6 @@ import re
 
 class Card:
   def __init__(self, game) -> None:
-    self.type = None
     self.game = game
     self.children = stack_module.Stack(self.game)
   
@@ -23,7 +22,7 @@ class Card:
   def getName(self) -> str:
     """ Splits type and returns it as card name.
     """
-    return " ".join(re.split("(?=[A-Z])", self.type)).strip()
+    return " ".join(re.split("(?=[A-Z])", self.__class__.__name__)).strip()
 
 
   def getInfo(self, namePrefix="") -> list:

@@ -15,10 +15,6 @@ from card.BarnCard import BarnCard
 
 class RainCard(ActionCard):
   
-  def __init__(self, game) -> None:
-    super().__init__(game)
-    self.type = "RainCard"
-
     
   def action(self, target):
     #Select all players

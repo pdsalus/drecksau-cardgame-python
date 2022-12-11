@@ -19,7 +19,6 @@ class FarmerCleansCard(ActionCard):
 
   def __init__(self, game) -> None:
     super().__init__(game)
-    self.type = "FarmerCleansCard"
     self.target_self = False
 
     

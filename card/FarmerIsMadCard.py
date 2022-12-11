@@ -17,10 +17,6 @@ from Menu import printWarning
 
 class FarmerIsMadCard(ActionCard):
   
-  def __init__(self, game) -> None:
-    super().__init__(game)
-    self.type = "FarmerIsMadCard"
-
     
   def action(self, target):
     return target.getChildren()
