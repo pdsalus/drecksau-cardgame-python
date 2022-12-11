@@ -8,9 +8,11 @@ __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
 __description__= "File containing the 'ActionCard' class. This class is build up on the 'card' class and all action cards are further subclasses of this class."
 
+
 from card.Card import Card
 from Menu import printNestedMsg, printError
 from abc import abstractmethod #wir dürfen dieses Modul verwenden
+
 
 class ActionCard(Card):
 
