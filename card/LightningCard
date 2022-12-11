@@ -25,6 +25,10 @@ class LightningCard(ActionCard):
     """
     target.getChildren().remove('LightningCard')
     #leg eine karte barn zu abwirf stack
+    for Child_of_target in target.getChildren():
+      if type(Child_of_target) == FarmerIsMadCard:
+        target.getChildren().remove('FarmerIsMadCard')
+        #leg eine karte barn zu abwirf stack
     return self.game.getPlayedCards()
 
   def condition(self, target) -> bool:
