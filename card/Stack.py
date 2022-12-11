@@ -6,6 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Sigrist Loris"
 __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
+__description__= "This file contains the 'Stack' class. All drawn and diescard cards end up in an stack."
 
 import random
 from Menu import printWarning
