@@ -67,7 +67,7 @@ class Stack:
     return drawn
 
 
-  def drawOneOfType(self, type):
+  def drawOneOfType(self, cardType):
     """Returns first card, which is instance of passed type
 
     Args:
@@ -78,7 +78,7 @@ class Stack:
     """
     first_of_type = None
     for i, card in enumerate(self.cards):
-      if(type(card) == type):
+      if(type(card) == cardType):
         first_of_type = i
         break
 
