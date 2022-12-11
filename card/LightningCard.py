@@ -12,7 +12,7 @@ from Menu import printWarning
 from card.PigCard import PigCard
 from card.BarnCard import BarnCard
 from card.FarmerIsMadCard import FarmerIsMadCard
-from card.LightningRod import LightningRod
+from card.LightningRodCard import LightningRodCard
 
 class LightningCard(ActionCard):
 
@@ -39,7 +39,7 @@ class LightningCard(ActionCard):
     """
     ???
     """
-    if(type(target) == PigCard and not target.hasChildOfType(LightningRod)):
+    if(type(target) == PigCard and not target.hasChildOfType(LightningRodCard)):
       return True
     else:
       printWarning("Lightning Card can only be applied to an Barn, with out a LightingRod")
