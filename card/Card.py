@@ -6,7 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Sigrist Loris"
 __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
-__description__= "File containing the class 'card'. On top of this class all the other cards are build on."
+__description__= "File containing the class 'card'. On top of this class all the other cards are build."
 
 
 import card.Stack as stack_module 
@@ -31,7 +31,7 @@ class Card:
    
 
   def print(self, prefix="") -> None:
-    """ Print card name and it's attachments to the console.
+    """ Print card name and its attachments to the console.
 
     Args:
         prefix (str, optional):String to prefix name with. Defaults to "".
@@ -77,7 +77,7 @@ class Card:
   # Getter/Setter
 
   def getChildren(self):
-    """ Funktion to return the 'children' (subcards) of a card.
+    """ Function to return the 'children' (subcards) of a card.
 
     Returns:
         All the 'children' (subcards) of the current card.

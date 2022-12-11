@@ -6,7 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Schliewe Lisa-Marie"
 __email__      = "schlilis@students.zhaw.ch"
 __status__     = "Waiting for review"
-__description__= "File containing the main print funktions of the game."
+__description__= "File containing the main print functions of the game."
 
 
 import os

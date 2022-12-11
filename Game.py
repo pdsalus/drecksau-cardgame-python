@@ -253,7 +253,8 @@ class Game:
     lightning-cards: burn away the barn of your opponents.
     lightning-rod-cards: protect your barn from lightning.
     farmer-cleans-cards: the farmer will clean one pig of your chosen opponent.
-    farmer-is-mad-card: protects your pig in the barn from being cleaned by the farmer. 
+    farmer-is-mad-card: protects your pig in the barn from being cleaned by the farmer.
+    mud-storm-card (only available when you play with additional cards):  all pigs without a barn have a 50 percent chance to get dirty.
     '''
     print(ruleset)
   

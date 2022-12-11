@@ -6,7 +6,7 @@ __version__    = "1.2"
 __maintainer__ = "Sigrist Loris"
 __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
-__description__= "This file contains the 'Stack' class. All drawn and diescard cards end up in an stack."
+__description__= "This file contains the 'Stack' class. All drawn and discarded cards end up in a stack."
 
 
 import random
@@ -71,7 +71,7 @@ class Stack:
 
 
   def drawOneOfType(self, cardType):
-    """Returns first card, which is instance of passed type
+    """Returns first card, which is instance of passed type.
 
     Args:
         type (Type): Class type to check against
@@ -90,7 +90,7 @@ class Stack:
   
 
   def view(self) -> None:
-    """ Print all cards and their attachments
+    """ Print all cards and their attachments.
     """
     for card in self.cards:
       card.print()
