@@ -4,15 +4,15 @@
 > ZHAW PM1: Projekt 3 
 <br>
 
-## Ziel: <br>
-Eine Textversion des Kartenspiels "Drecksau". 
-<br>
+## Ziel: Eine Textversion des Kartenspiels "Drecksau". <br>
 
 **Abgabe-Deadline:** Sonntag, 11.12.2022 23:59 Uhr
 <br>
+<br>
+
 
 ## Rollen:
-</br>
+### Gruppe Rainbow
 
 | Rolle      | Name & Kürzel |  |
 | -----------                   | ----------- | ----------- |
@@ -20,13 +20,13 @@ Eine Textversion des Kartenspiels "Drecksau".
 | Entwicklung & Dokumentation   | Schliewe Lisa Marie (schlilis)    |
 | Entwickler                    | Salustowicz Piotr (saluspio)      |
 |   **Kontakt**                 |                                   | 
+|   Rolle                       | Name & Kürzel                     | E-Mail
 | Product-Owner                 | Sigrist Loris (sigrilo1)| sigrilo1@students.zhaw.ch |
 </br>
 
 
 
-# Spielablauf  & Spielbeschrieb
-<br>
+# Spielablauf  & Spielbeschrieb <br>
 
 ### **Spielkarten**
 <br>
@@ -69,8 +69,7 @@ Dies gilt als Zug - d.h. Dann ist der nächste Spieler dran.
 <br>
 
 
-# Anforderungen, Planung und Umsetzung
-<br> 
+# Anforderungen, Planung und Umsetzung <br> 
 
 ## Anforderungen: 
 Eine Textversion des Kartenspiels "Drecksau" mit Python. <br>
@@ -89,8 +88,7 @@ Eine Textversion des Kartenspiels "Drecksau" mit Python. <br>
 - Nur Module / Konstrukte nutzen die in Prog1 und Prog2 durchgenommen wurden.
 <br>
 
-- **Clean Code Anforderungen:** Funktionen/ Methoden sollen: <br>
-  - kurz sein
+- Clean Code Anforderungen: Funktionen/ Methoden sollen:
   - nur eine Aufgabe erledigen
   - nur Code auf der gleichen Abstraktionsebene enthalten
   - keinen doppelten Code enthalten
@@ -101,9 +99,9 @@ Eine Textversion des Kartenspiels "Drecksau" mit Python. <br>
 </br>
 
 ## **Verantwortlichkeiten, Kommunikationsmedium & Termine**:
-Wir haben die **Aufgaben** wie folgt verteilt: <br>
+Wir haben die **Grundaufgaben** wie folgt verteilt: <br>
 - Loris & Lisa stellen die Grundstruktur des Spiels bereit. 
-- Piotr implementiert die Karten und ertellt eine zusätzliche Karte
+- Piotr implementiert die Karten und erstellt eine zusätzliche Karte
 
 <br>
 
@@ -178,6 +176,7 @@ Stack:
 </br>
 
 - ✔ Rollen festlegen
+- ✔ Aufgaben verteilen
 - ✔ Grundklassen erstellt 
   - [x] Menu
   - [x] Game 
@@ -206,24 +205,36 @@ Stack:
 
 - Edge-Case: Wenn nur noch 2 Karten auf dem Ablagestapel liegen und ein Spieler keine seiner Karten spielen kann und somit 3 Karten aufnehmen muss 
 <br>
-[x] gelöst
-<br>
+
+  [x] gelöst <br>
+
 - Einheitlicher Weg um verschachtelten output zu printen [printNestedMsg(msg)] 
 <br>
-- "In  einem  zweiten  Schritt,  überlegen  und implementieren Sie eine Erweiterung der Spiellogik (eine weitere Aktionskarte)". <br>
-[x] für Karte entschieden [x] Karte implementiert 
+
+- "In  einem  zweiten  Schritt,  überlegen  und implementieren Sie eine Erweiterung der Spiellogik (eine weitere Aktionskarte)".
 <br>
+
+  [x] für Karte entschieden <br>
+  [x] Karte implementiert <br>
+
 - In der Anleitung ist " Blitzdrecksau " beschrieben, in der Variante wird mit 4 Spielkarten auf der Hand gespielt. <br>
-[x] Umsetzung besprochen [ ] implementiert 
+  [x] Umsetzung besprochen <br> 
+  [ ] implementiert 
 <br>
+
 - Game als Singleton umsetzen oder als Argument weitergeben? <br>
-[ ] besprochen 
+[ ] besprochen <br>
 <br>
-- shuffle 
+
+- Shuffle:  Da die Karten nach einem 'Shuffle-Durchgang' noch nicht vollständig gemischt waren, lässt sich an Hand der 'eagerness' die Anzahl Shuffle Durchgänge bestimmen. 
 
 ## Rückblick / Ausblick: Mögliche Erweiterungen / Verbesserungen
 - Rückblickend... <br>
 ...lässt sich sagen, dass wir, wie wahrscheinlich jedes Team, bei jedem Projekt, gerade gegen den Schluss etwas mehr Zeit hätten gebrauchen können. 
+
+- Mögliche Verbesserungen: <br>
+     sehen wir vorallem in der Darstellung des 'Spielbrettes'. Dies übersichtlich und funktional zu gestalten, war, durch die Einschränkungen der Module etwas schwierig.
+<br>
 <br>
 
 # Anmerkung zur Benutzung / Bewertung 
@@ -231,9 +242,11 @@ Stack:
 
 > **Für das Programm ist mindestens die Pythonversion 3.9 nötig**
 <br>
+
 - **Zusatzkarte:** <br>
 Um die Anforderungen nach der Implementation einer zusätzlichen Spielkarte zu erfüllen, haben wir, als Zusatzkarte, die "Mudstorm-Card hinzugefügt. <br>
-Durch die "Mudstorm-Card" haben alle Schweine, die keinen Stall haben, eine 50:50 Chance dreckig zu werden. Diese Karte kann zu jedem Zeitpunkt gespielt werden. <br>
+Durch die "Mudstorm-Card" haben alle Schweine, die keinen Stall haben, eine 50:50 Chance dreckig zu werden.<br>
+Diese Karte kann zu jedem Zeitpunkt im Spiel gespielt werden. <br>
 Die Nutzung dieser Karte hat zur Folge, dass bei mehreren Spielern gleichzeitig alle Schweine dreckig werden
 und somit mehrere Spieler gleichzeitig gewinnen können. <br>
 Dies haben wir bei den Gewinnkonditionen dementsprechend angepasst. 
