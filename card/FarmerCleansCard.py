@@ -28,10 +28,10 @@ class FarmerCleansCard(ActionCard):
     return self.game.getPlayedCards()
 
   
-  def condition(self, target) -> bool:
+  def condition(self, target, print_error=True) -> bool:
     if(type(target) == PigCard and target.isDirty() and not target.hasChildOfType(FarmerIsMadCard)):
       return True
-    else:
+    elif(print_error):
       printWarning("FarmerCleansCard can only be applied to dirty pigs, that are not barn with the FarmerisMad card on top.")
     return False
     
