@@ -86,7 +86,7 @@ class ActionCard(Card):
   def getTargetList(self, player) -> list:
         
     # Return None if card doesn't need a target
-    if self.condition(None):
+    if self.condition(None, print_error=False):
       return [None]
 
     # Return list of players pigs if player is themself the target
