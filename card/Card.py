@@ -6,8 +6,9 @@ __version__    = "1.2"
 __maintainer__ = "Sigrist Loris"
 __email__      = "sigrilo1@students.zhaw.ch"
 __status__     = "Waiting for review"
+__description__= "File containing the class 'card'. On top of this class all the other cards are build on."
 
-#from __future__ import annotations #Prof sagt, dass wir unser program ohne dieses Modul machen müssen.
+
 import card.Stack as stack_module 
 import re
 
@@ -76,6 +77,11 @@ class Card:
   # Getter/Setter
 
   def getChildren(self):
+    """ Funktion to return the 'children' (subcards) of a card.
+
+    Returns:
+        All the 'children' (subcards) of the current card.
+    """
     return self.children
 
   
