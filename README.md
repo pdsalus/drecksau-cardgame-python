@@ -26,25 +26,6 @@ Eine Textversion des Kartenspiels "Drecksau".
 
 
 # Spielablauf  & Spielbeschrieb
-</br>
-
-### **Spielregeln**
-- Jeder Spieler erhält Schweinekarten. <br>
-  - Bei 2 Spielern: jeder 5 Karten. Bei 3 Spielern: jeder 4 Karten. Bei 4 Spielern: jeder 3 Karten.
-
-- Jeder Spieler erhält 3 Spielkarten. <br>
-  - Der Rest der Spielkarten bildet den Nachziehstapel.
-
-- Jeder Spieler hat 2 Möglichkeiten: <br>
-  - Entweder er legt eine seiner Spielkarten an eine seiner Schweinekarten an. Dies geht bei den Karten: Stall, Blitzableiter, Bauer-ärger-dich 
-  - Oder er legt die Karte offen neben den Nachziehstapel. Dies geht bei den Karten: Matsch, Regen, Blitz, Bauer-schrubbt-die Sau <br> <br>
-
-- Der Spieler **darf** die Aktion der Karte ausführen, oder aber die Karte ungenutzt auf den Ablagestapel legen. <br>
-- Anschliessend zieht der Spieler eine Karte vom Nachziehstapel. 
-- Wenn der Spieler keine Karte ausspielen kann (zB 3 Blitzableiterkarten auf der Hand aber kein eigener Stall) darf er die Karten zeigen und alle auf den Ablagestapel legen und 3 neue Karten nachziehen. <br>
-Dies gilt als Zug - d.h. Dann ist der nächste Spieler dran. 
-- Gewinner ist: wer zuerst alle Sauberschweine zu Dreckssäuen gemacht hat. 
-
 <br>
 
 ### **Spielkarten**
@@ -66,8 +47,26 @@ kann an einen Stall angelegt werden und schützt diesen vor der Blitzkarte <br>
 hiermit kann man eine beliebige Drecksau eines Mitspielers wieder sauber schrubben <br>
 - **4 Bauer-ärger-dich-Karten** <br>
 kann an Stall in dem eine Drecksau ist, angelegt werden und blockt die Bauer-schrubbt-die-Sau-Karte ab <br>
-
 <br> 
+
+### **Spielregeln**
+- Jeder Spieler erhält Schweinekarten.
+  - Bei 2 Spielern: jeder 5 Karten. Bei 3 Spielern: jeder 4 Karten. Bei 4 Spielern: jeder 3 Karten.
+
+- Jeder Spieler erhält 3 Spielkarten.
+  - Der Rest der Spielkarten bildet den Nachziehstapel.
+
+- Jeder Spieler hat 2 Möglichkeiten: <br>
+  - Entweder er legt eine seiner Spielkarten an eine seiner Schweinekarten an. Dies geht bei den Karten: Stall, Blitzableiter, Bauer-ärger-dich 
+  - Oder er legt die Karte offen neben den Nachziehstapel. Dies geht bei den Karten: Matsch, Regen, Blitz, Bauer-schrubbt-die Sau <br> <br>
+
+- Der Spieler **darf** die Aktion der Karte ausführen, oder aber die Karte ungenutzt auf den Ablagestapel legen. <br>
+- Anschliessend zieht der Spieler eine Karte vom Nachziehstapel. 
+- Wenn der Spieler keine Karte ausspielen kann (zB 3 Blitzableiterkarten auf der Hand aber kein eigener Stall) darf er die Karten zeigen und alle auf den Ablagestapel legen und 3 neue Karten nachziehen. <br>
+Dies gilt als Zug - d.h. Dann ist der nächste Spieler dran. 
+- Gewinner ist: wer zuerst alle Sauberschweine zu Dreckssäuen gemacht hat. 
+
+<br>
 
 
 # Anforderungen, Planung und Umsetzung
@@ -105,7 +104,6 @@ Eine Textversion des Kartenspiels "Drecksau" mit Python. <br>
 Wir haben die **Aufgaben** wie folgt verteilt: <br>
 - Loris & Lisa stellen die Grundstruktur des Spiels bereit. 
 - Piotr implementiert die Karten und ertellt eine zusätzliche Karte
--
 
 <br>
 
@@ -115,7 +113,7 @@ Wir haben die **Aufgaben** wie folgt verteilt: <br>
 <br> 
 
 ## **Grundaufbau**
-</br>
+<br>
 
 ```
 Game:
@@ -190,15 +188,17 @@ Stack:
   - [x] Matschkarten
   - [x] Regenkarte
   - [x] Stallkarte
-  - [ ] Blitzkarte
-  - [ ] Blitzableiterkarte
-  - [ ] Bauer-schrubbt-die-Sau-Karte
-  - [ ] Bauer-ärger-dich-Karte
-- [ ] Funktionen erfüllt? 
-- [ ] Tests 
+  - [x] Blitzkarte
+  - [x] Blitzableiterkarte
+  - [x] Bauer-schrubbt-die-Sau-Karte
+  - [x] Bauer-ärger-dich-Karte
+- [x] Funktionen erfüllt?
 - [ ] Zusätzliche Aktionskarte hinzufügen
 - [ ] Blitzdrecksau implementieren
 - [ ] Tests 
+
+
+
 <br>
 
 ## Zusätzliche Überlegungen, Absprachen und Problematiken: 
@@ -211,10 +211,10 @@ Stack:
 - Einheitlicher Weg um verschachtelten output zu printen [printNestedMsg(msg)] 
 <br>
 - "In  einem  zweiten  Schritt,  überlegen  und implementieren Sie eine Erweiterung der Spiellogik (eine weitere Aktionskarte)". <br>
-[ ] für Karte entschieden [ ] Karte implementiert 
+[x] für Karte entschieden [ ] Karte implementiert 
 <br>
 - In der Anleitung ist " Blitzdrecksau " beschrieben, in der Variante wird mit 4 Spielkarten auf der Hand gespielt. <br>
-[ ] Umsetzung besprochen & implementiert 
+[x] Umsetzung besprochen [ ] implementiert 
 <br>
 - Matschkarte: "Der Spieler ruft laut „Drecksau!“". Machen wir da auch einen "Ausruf" draus? <br>
 [ ] entschieden [ ] implementiert 
@@ -230,7 +230,7 @@ Stack:
 <br>
 
 # Anmerkung zur Benutzung / Bewertung 
-
+<br>
 - Für das Programm ist mindestens die Pythonversion 3.9 nötig 
 
 
